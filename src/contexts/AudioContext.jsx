@@ -41,7 +41,7 @@ export const AudioProvider = ({ children }) => {
     >
       <audio
         ref={audioRef}
-        src="/music/Chicago.mp3"
+        src="/music/they_call_him_king.mp3"
         loop
         style={{ display: "none" }}
       />
