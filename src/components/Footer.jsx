@@ -1,8 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-
 import { FaHeart, FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
-
 import { IoArrowUp, IoSparkles } from "react-icons/io5";
 
 const Footer = () => {
@@ -41,250 +39,152 @@ const Footer = () => {
   ];
 
   return (
-    <footer
-      className="
-        relative
-        overflow-hidden
-        px-6
-        md:px-12
-        pt-24
-        pb-10
-        bg-[#050816]
-      "
-    >
+    <footer className="relative overflow-hidden bg-[#110907] px-6 pb-8 pt-20 md:px-12 md:pt-28">
+
       {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Grid */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="
-            absolute inset-0
-            bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)]
-            bg-size-[50px_50px]
-          "
+          className="absolute inset-0 opacity-[0.02]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#E5D9C7 1px, transparent 1px), linear-gradient(90deg, #E5D9C7 1px, transparent 1px)",
+            backgroundSize: "65px 65px",
+          }}
         />
 
-        {/* Glow */}
-        <div className="absolute top-[-20%] right-[-10%] w-100 h-100 rounded-full bg-blue-500/10 blur-3xl" />
-
-        <div className="absolute bottom-[-20%] left-[-10%] w-100 h-100 rounded-full bg-cyan-500/10 blur-3xl" />
-
-        {/* Noise */}
-        {/* <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" /> */}
+        <div className="absolute -right-40 -top-40 h-[450px] w-[450px] rounded-full bg-[#A20C0E]/[0.07] blur-[140px]" />
+        <div className="absolute -bottom-48 -left-40 h-[400px] w-[400px] rounded-full bg-[#A20C0E]/[0.05] blur-[130px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-7xl">
+
         {/* TOP DIVIDER */}
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
-          className="
-            h-px
-            w-full
-            origin-left
-            bg-linear-to-r
-            from-transparent
-            via-cyan-400/30
-            to-transparent
-            mb-20
-          "
+          className="mb-16 h-px w-full origin-left bg-gradient-to-r from-transparent via-[#A20C0E]/60 to-transparent md:mb-20"
         />
 
         {/* MAIN CONTENT */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr_0.8fr] gap-14">
-          {/* LEFT SIDE */}
+        <div className="grid grid-cols-1 gap-14 md:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr] lg:gap-16">
+
+          {/* BRAND */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
+            transition={{ duration: 0.7 }}
+            className="space-y-7"
           >
-            {/* Badge */}
-            <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                px-4 py-2
-                rounded-full
-                border border-cyan-400/20
-                bg-cyan-400/10
-                text-cyan-300
-                text-sm
-                backdrop-blur-xl
-              "
-            >
-              <IoSparkles size={15} />
+            <div className="inline-flex items-center gap-2 border border-[#503126] bg-[#1C100C] px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C9A88B]">
+              <IoSparkles size={14} className="text-[#B41413]" />
               Portfolio & Personal Brand
             </div>
 
-            {/* Name */}
             <div>
-              <h2
-                className="
-                  text-3xl
-                  md:text-4xl
-                  font-black
-                  tracking-tight
-                  text-white
-                  leading-tight
-                "
-              >
+              <h2 className="font-poppins text-3xl font-extrabold leading-tight tracking-tight text-[#E5D9C7] md:text-4xl">
                 Muhammad
                 <br />
-                <span className="bg-linear-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+                <span className="text-[#A20C0E]">
                   Raahim Rizwan
                 </span>
               </h2>
+
+              <div className="mt-5 h-1 w-16 bg-[#A20C0E]" />
             </div>
 
-            {/* Description */}
-            <p
-              className="
-                max-w-md
-                text-gray-400
-                leading-relaxed
-                text-base
-              "
-            >
-              AI Engineering enthusiast focused on building intelligent systems,
-              immersive digital experiences, and scalable modern applications
-              with thoughtful design.
+            <p className="max-w-md font-poppins text-sm leading-7 text-[#A18F79]">
+              AI Engineering enthusiast focused on building intelligent
+              systems, immersive digital experiences, and scalable modern
+              applications with thoughtful design.
             </p>
 
-            {/* Built With */}
-            <div
-              className="
-                inline-flex
-                items-center
-                gap-2
-                px-4 py-3
-                rounded-2xl
-                border border-white/10
-                bg-white/4
-                text-gray-400
-                text-sm
-              "
-            >
+            {/* BUILT WITH */}
+            <div className="inline-flex items-center gap-2 border border-[#503126]/70 bg-[#1C100C] px-4 py-3 font-poppins text-xs text-[#A18F79]">
               Built with
               <FaHeart
-                size={14}
-                className="text-red-400 fill-red-400 animate-pulse"
+                size={12}
+                className="animate-pulse fill-[#A20C0E] text-[#A20C0E]"
               />
               by Muhammad Raahim Rizwan
             </div>
           </motion.div>
 
-          {/* QUICK LINKS */}
+          {/* NAVIGATION */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 25 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
+            transition={{ duration: 0.7 }}
+            className="space-y-7"
           >
-            <h3
-              className="
-                text-sm
-                uppercase
-                tracking-[0.25em]
-                text-gray-500
-              "
-            >
-              Navigation
-            </h3>
+            <div>
+              <p className="font-poppins text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A20C0E]">
+                Explore
+              </p>
 
-            <div className="flex flex-col gap-4">
+              <h3 className="mt-3 font-poppins text-xl font-bold text-[#E5D9C7]">
+                Navigation
+              </h3>
+            </div>
+
+            <div className="flex flex-col gap-5">
               {quickLinks.map((link, idx) => (
                 <motion.a
                   key={idx}
                   href={link.href}
-                  whileHover={{
-                    x: 6,
-                  }}
-                  className="
-                    group
-                    flex
-                    items-center
-                    gap-3
-                    text-gray-400
-                    hover:text-white
-                    transition-all duration-300
-                    w-fit
-                  "
+                  whileHover={{ x: 6 }}
+                  className="group flex w-fit items-center gap-3 font-poppins text-sm text-[#A18F79] transition-colors duration-300 hover:text-[#E5D9C7]"
                 >
-                  <span className="text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[#A20C0E] opacity-0 transition-opacity group-hover:opacity-100">
                     →
                   </span>
 
-                  <span className="text-base">{link.label}</span>
+                  <span>{link.label}</span>
                 </motion.a>
               ))}
             </div>
           </motion.div>
 
-          {/* SOCIALS */}
+          {/* SOCIAL LINKS */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-6"
+            transition={{ duration: 0.7 }}
+            className="space-y-7"
           >
-            <h3
-              className="
-                text-sm
-                uppercase
-                tracking-[0.25em]
-                text-gray-500
-              "
-            >
-              Connect
-            </h3>
+            <div>
+              <p className="font-poppins text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A20C0E]">
+                Stay Connected
+              </p>
 
-            <div className="flex gap-4">
+              <h3 className="mt-3 font-poppins text-xl font-bold text-[#E5D9C7]">
+                Find Me Online
+              </h3>
+            </div>
+
+            <div className="flex gap-3">
               {socialLinks.map((social, idx) => (
                 <motion.a
                   key={idx}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{
-                    scale: 1.08,
-                    y: -5,
-                  }}
-                  whileTap={{
-                    scale: 0.95,
-                  }}
-                  className="
-                    group
-                    relative
-                    overflow-hidden
-                    flex
-                    items-center
-                    justify-center
-                    w-14 h-14
-                    rounded-2xl
-                    border border-white/10
-                    bg-white/5
-                    text-gray-300
-                    transition-all duration-300
-                    hover:border-cyan-400/30
-                    hover:text-white
-                  "
+                  aria-label={social.label}
                   title={social.label}
+                  whileHover={{ scale: 1.08, y: -5 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="flex h-12 w-12 items-center justify-center border border-[#503126] bg-[#1C100C] text-[#A18F79] transition-all duration-300 hover:border-[#A20C0E] hover:bg-[#A20C0E]/10 hover:text-[#E5D9C7]"
                 >
-                  {/* Glow */}
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-linear-to-br from-cyan-400/10 to-blue-500/10" />
-
-                  <div className="relative z-10">{social.icon}</div>
+                  {social.icon}
                 </motion.a>
               ))}
             </div>
 
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xs">
+            <p className="max-w-xs font-poppins text-sm leading-7 text-[#A18F79]">
               Open to collaborations, freelance projects, AI engineering
               opportunities, and creative tech discussions.
             </p>
@@ -297,62 +197,36 @@ const Footer = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2, duration: 0.8 }}
-          className="
-            mt-20
-            pt-8
-            border-t border-white/10
-            flex
-            flex-col
-            md:flex-row
-            items-center
-            justify-between
-            gap-6
-          "
+          className="mt-20 flex flex-col items-center justify-between gap-6 border-t border-[#503126]/70 pt-8 md:flex-row"
         >
-          {/* Copyright */}
-          <p className="text-gray-500 text-sm text-center md:text-left">
-            © {currentYear} Muhammad Raahim Rizwan. Crafted with precision and
-            creativity.
+          {/* COPYRIGHT */}
+          <p className="text-center font-poppins text-[10px] leading-6 tracking-wide text-[#705B49] md:text-left">
+            © {currentYear} Muhammad Raahim Rizwan.
+            <span className="block md:inline">
+              {" "}Crafted with precision and creativity.
+            </span>
           </p>
 
-          {/* Back To Top */}
+          {/* BACK TO TOP */}
           <motion.button
             onClick={scrollToTop}
-            whileHover={{
-              scale: 1.05,
-              y: -2,
-            }}
-            whileTap={{
-              scale: 0.95,
-            }}
-            className="
-              group
-              relative
-              overflow-hidden
-              flex
-              items-center
-              gap-3
-              px-5 py-3
-              rounded-2xl
-              border border-white/10
-              bg-white/5
-              text-gray-300
-              transition-all duration-300
-              hover:border-cyan-400/30
-              hover:text-white
-            "
+            whileHover={{ scale: 1.04, y: -3 }}
+            whileTap={{ scale: 0.96 }}
+            className="group flex items-center gap-3 border border-[#503126] bg-[#1C100C] px-5 py-3 font-poppins text-xs font-medium text-[#A18F79] transition-all duration-300 hover:border-[#A20C0E] hover:text-[#E5D9C7]"
           >
-            {/* Glow */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-linear-to-r from-cyan-400/10 to-blue-500/10" />
-
-            <span className="relative z-10">Back to Top</span>
+            <span>Back to Top</span>
 
             <IoArrowUp
-              size={18}
-              className="relative z-10 transition-transform group-hover:-translate-y-1"
+              size={17}
+              className="text-[#A20C0E] transition-transform duration-300 group-hover:-translate-y-1"
             />
           </motion.button>
         </motion.div>
+
+        {/* FINAL ACCENT */}
+        <div className="mt-10 flex justify-center">
+          <div className="h-1 w-12 bg-[#A20C0E]" />
+        </div>
       </div>
     </footer>
   );

@@ -8,12 +8,13 @@ import {
   Sparkles,
   BrainCircuit,
   Layers3,
+  ArrowUpRight,
 } from "lucide-react";
 
 const Experience = () => {
   const experiences = [
     {
-      icon: <BrainCircuit className="w-6 h-6" />,
+      icon: <BrainCircuit className="w-5 h-5" />,
       title: "Data Science Intern",
       company: "10Pearls Pakistan",
       period: "Dec 2025 — Mar 2026",
@@ -28,9 +29,8 @@ const Experience = () => {
         "Software Development",
       ],
     },
-
     {
-      icon: <BrainCircuit className="w-6 h-6" />,
+      icon: <BrainCircuit className="w-5 h-5" />,
       title: "AI Engineering Intern",
       company: "NED University (Department of CSIT)",
       period: "Jul 2025 — Aug 2025",
@@ -45,500 +45,577 @@ const Experience = () => {
         "Software Development",
       ],
     },
-
     {
-      icon: <BookOpen className="w-6 h-6" />,
+      icon: <BookOpen className="w-5 h-5" />,
       title: "Data Science Student",
       company: "NED University (Department of CSIT)",
       period: "2023 — Present",
       description:
         "Pursuing undergraduate studies focused on AI Engineering, software architecture, algorithms, and modern application development.",
-      skills: ["Algorithms", "System Design", "Web Development"],
+      skills: [
+        "Algorithms",
+        "System Design",
+        "Web Development",
+      ],
     },
   ];
 
   const skills = [
     {
       category: "Languages",
-      icon: <Code2 size={18} />,
+      icon: <Code2 size={19} />,
       items: ["Python", "JavaScript", "SQL", "Java"],
     },
-
     {
       category: "Frontend",
-      icon: <Layers3 size={18} />,
-      items: ["React", "Tailwind CSS", "Framer Motion", "Material UI"],
+      icon: <Layers3 size={19} />,
+      items: [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Material UI",
+      ],
     },
-
     {
       category: "Backend",
-      icon: <Briefcase size={18} />,
+      icon: <Briefcase size={19} />,
       items: ["Node.js", "Express", "FastAPI", "MongoDB"],
     },
-
     {
       category: "ML / AI",
-      icon: <BrainCircuit size={18} />,
-      items: ["TensorFlow", "PyTorch", "Scikit-Learn", "Pandas"],
+      icon: <BrainCircuit size={19} />,
+      items: [
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-Learn",
+        "Pandas",
+      ],
     },
-
     {
       category: "Tools",
-      icon: <Sparkles size={18} />,
-      items: ["Docker", "Git", "GitHub Actions", "Streamlit"],
+      icon: <Sparkles size={19} />,
+      items: [
+        "Docker",
+        "Git",
+        "GitHub Actions",
+        "Streamlit",
+      ],
     },
-
     {
       category: "Concepts",
-      icon: <BookOpen size={18} />,
-      items: ["RAG", "MLOps", "System Design", "CI/CD"],
+      icon: <BookOpen size={19} />,
+      items: [
+        "RAG",
+        "MLOps",
+        "System Design",
+        "CI/CD",
+      ],
     },
   ];
+
+  const reveal = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: "easeOut" },
+    },
+  };
 
   return (
     <section
       id="experience"
       className="
-        relative
-        min-h-screen
-        overflow-hidden
-        px-6
-        md:px-12
-        py-32
-        bg-[#050816]
+        relative min-h-screen overflow-hidden
+        bg-[#110907] px-6 py-28 md:px-12 md:py-36
+        font-poppins
       "
     >
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Grid */}
-        <div
-          className="
-            absolute inset-0
-            bg-[linear-linear(rgba(255,255,255,0.03)_1px,transparent_1px),linear-linear(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)]
-            bg-size-[50px_50px]
-          "
-        />
+      {/* BACKGROUND ATMOSPHERE */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
 
-        {/* Glow Orbs */}
-        <motion.div
-          animate={{
-            x: [0, 40, -20, 0],
-            y: [0, -30, 20, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            top-[-10%]
-            right-[-10%]
-            w-112.5
-            h-112.5
-            rounded-full
-            bg-cyan-500/10
-            blur-3xl
-          "
-        />
+        <div className="
+          absolute top-[5%] right-[-10%]
+          w-[550px] h-[550px]
+          rounded-full bg-[#8F2117]/10 blur-[150px]
+        " />
 
-        <motion.div
-          animate={{
-            x: [0, -40, 20, 0],
-            y: [0, 30, -20, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            bottom-[-10%]
-            left-[-10%]
-            w-112.5
-            h-112.5
-            rounded-full
-            bg-blue-500/10
-            blur-3xl
-          "
-        />
+        <div className="
+          absolute bottom-[10%] left-[-15%]
+          w-[500px] h-[500px]
+          rounded-full bg-[#66331F]/10 blur-[150px]
+        " />
 
-        {/* Noise */}
-        {/* <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-linears.vercel.app/noise.svg')]" /> */}
+        <div className="
+          absolute inset-0 opacity-[0.025]
+          bg-[linear-gradient(rgba(220,200,180,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(220,200,180,0.3)_1px,transparent_1px)]
+          bg-[size:80px_80px]
+        " />
+
+        <div className="
+          absolute top-0 left-0 w-full h-px
+          bg-gradient-to-r from-transparent via-[#80352B]/40 to-transparent
+        " />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* HEADER */}
+
+        {/* SECTION HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={reveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center mb-24"
+          className="mb-20 md:mb-28"
         >
-          {/* Badge */}
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2
-              px-5 py-2
-              rounded-full
-              border border-cyan-400/20
-              bg-cyan-400/10
-              backdrop-blur-xl
-              text-sm
-              text-cyan-300
-              mb-8
-            "
-          >
-            <Sparkles size={16} />
-            Experience & Expertise
+          <div className="flex items-center gap-4 mb-8">
+            <span className="
+              text-[#D21B17] font-mono text-xs
+              tracking-[0.3em]
+            ">
+              03 / THE JOURNEY
+            </span>
+
+            <div className="h-px w-20 bg-[#69352A]" />
+
+            <span className="
+              text-[#78675A] text-xs
+              tracking-[0.2em] uppercase
+            ">
+              Experience & Expertise
+            </span>
           </div>
 
-          {/* Heading */}
-          <h1
-            className="
-              text-5xl
-              md:text-7xl
-              font-black
-              tracking-tight
-              leading-none
-              text-white
-              mb-6
-            "
-          >
-            My Journey
-            <br />&{" "}
-            <span className="bg-linear-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-              Technical Expertise
+          <h1 className="
+            text-5xl sm:text-6xl md:text-8xl
+            font-extrabold uppercase
+            tracking-[-0.055em]
+            leading-[0.95]
+            text-[#E5D9C7]
+          ">
+            Experience
+            <br />
+            Meets
+            <br />
+            <span className="text-[#B41413]">
+              Expertise.
             </span>
           </h1>
 
-          {/* Description */}
-          <p
-            className="
-              max-w-3xl
-              mx-auto
-              text-gray-400
-              text-lg
-              md:text-xl
-              leading-relaxed
-            "
-          >
-            A timeline of my growth in software engineering, AI development, and
-            building modern digital experiences through continuous learning and
-            practical innovation.
-          </p>
+          <div className="
+            mt-9 flex flex-col md:flex-row
+            md:items-end justify-between gap-8
+          ">
+            <p className="
+              max-w-2xl text-[#A18F79]
+              text-base md:text-lg
+              leading-[1.9]
+            ">
+              My journey through software engineering, artificial
+              intelligence, and data science — driven by curiosity,
+              practical experience, and the ambition to build
+              intelligent systems.
+            </p>
+
+            <span className="
+              text-[#78675A] font-mono text-xs
+              tracking-widest uppercase whitespace-nowrap
+            ">
+              LEARN · BUILD · EVOLVE
+            </span>
+          </div>
         </motion.div>
 
-        {/* MAIN CONTENT */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-14 mb-28">
-          {/* LEFT TIMELINE */}
+        {/* EXPERIENCE SECTION */}
+        <div className="
+          grid grid-cols-1 lg:grid-cols-[0.75fr_1.25fr]
+          gap-14 lg:gap-20 mb-32
+        ">
+
+          {/* LEFT: CAREER TIMELINE */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="
-              relative
-              overflow-hidden
-              rounded-4xl
-              border border-white/10
-              bg-white/5
-              backdrop-blur-2xl
-              p-8 md:p-10
-              shadow-[0_0_60px_rgba(59,130,246,0.08)]
-            "
           >
-            {/* Shine */}
-            <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+            <div className="flex items-center gap-3 mb-10">
+              <span className="w-2 h-2 bg-[#C21817]" />
 
-            <div className="relative z-10">
-              <h2 className="text-3xl font-bold text-white mb-12">
-                Career Timeline
-              </h2>
+              <span className="
+                text-[#C21817] font-mono
+                text-xs tracking-[0.25em] uppercase
+              ">
+                Career Progression
+              </span>
+            </div>
 
-              <div className="relative">
-                {/* Timeline Line */}
-                <div className="absolute left-4.5 top-2 bottom-2 w-px bg-linear-to-b from-cyan-400/60 via-blue-500/40 to-transparent" />
+            <h2 className="
+              text-3xl md:text-4xl
+              font-bold text-[#E5D9C7]
+              tracking-tight mb-12
+            ">
+              The Journey
+            </h2>
 
-                <div className="space-y-12">
-                  {experiences.map((exp, idx) => (
-                    <motion.div
-                      key={idx}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{
-                        delay: idx * 0.15,
-                        duration: 0.7,
-                      }}
-                      className="relative pl-16"
-                    >
-                      {/* Dot */}
-                      <motion.div
-                        whileInView={{
-                          scale: [1, 1.2, 1],
-                        }}
-                        transition={{
-                          duration: 0.6,
-                          delay: idx * 0.2,
-                        }}
-                        className="
-                          absolute
-                          left-0
-                          top-1
-                          flex
-                          items-center
-                          justify-center
-                          w-9 h-9
-                          rounded-full
-                          border border-cyan-400/40
-                          bg-[#050816]
-                          text-cyan-300
-                        "
-                      >
-                        {exp.icon}
-                      </motion.div>
+            <div className="relative pl-1">
 
-                      <div>
-                        <p className="text-sm text-cyan-300 mb-2">
-                          {exp.period}
-                        </p>
+              {/* TIMELINE LINE */}
+              <div className="
+                absolute left-[17px] top-4 bottom-5
+                w-px bg-gradient-to-b
+                from-[#B41413] via-[#69352A] to-transparent
+              " />
 
-                        <h3 className="text-xl font-bold text-white mb-1">
-                          {exp.title}
-                        </h3>
+              <div className="space-y-14">
+                {experiences.map((exp, idx) => (
+                  <motion.div
+                    key={idx}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      delay: idx * 0.15,
+                      duration: 0.6,
+                    }}
+                    className="relative pl-14"
+                  >
+                    {/* TIMELINE NODE */}
+                    <div className="
+                      absolute left-0 top-0
+                      w-9 h-9 flex items-center justify-center
+                      rounded-full
+                      border border-[#8C382A]
+                      bg-[#1C100C]
+                      text-[#D21B17]
+                      z-10
+                    ">
+                      {exp.icon}
+                    </div>
 
-                        <p className="text-gray-400">{exp.company}</p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+                    <span className="
+                      block text-[#C17A61]
+                      font-mono text-xs
+                      tracking-wider mb-3
+                    ">
+                      {exp.period}
+                    </span>
+
+                    <h3 className="
+                      text-lg md:text-xl
+                      font-bold text-[#E5D9C7]
+                      mb-2 leading-snug
+                    ">
+                      {exp.title}
+                    </h3>
+
+                    <p className="
+                      text-[#A18F79]
+                      text-sm leading-relaxed
+                    ">
+                      {exp.company}
+                    </p>
+
+                    <div className="
+                      mt-5 h-px w-12 bg-[#69352A]
+                    " />
+                  </motion.div>
+                ))}
               </div>
             </div>
           </motion.div>
 
-          {/* RIGHT EXPERIENCE CARDS */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="space-y-7"
-          >
-            {experiences.map((exp, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  delay: idx * 0.1,
-                  duration: 0.7,
-                }}
-                whileHover={{
-                  y: -8,
-                }}
-                className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-[30px]
-                  border border-white/10
-                  bg-white/5
-                  backdrop-blur-2xl
-                  p-8
-                  transition-all duration-500
-                  hover:border-cyan-400/30
-                  hover:bg-white/6
-                  hover:shadow-[0_10px_40px_rgba(34,211,238,0.08)]
-                "
-              >
-                {/* Hover Glow */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-cyan-400/5 via-transparent to-blue-500/5" />
+          {/* RIGHT: EXPERIENCE DETAILS */}
+          <div>
+            <div className="flex items-center gap-3 mb-10">
+              <span className="w-2 h-2 bg-[#C21817]" />
 
-                <div className="relative z-10">
-                  {/* Top */}
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 mb-6">
+              <span className="
+                text-[#C21817] font-mono
+                text-xs tracking-[0.25em] uppercase
+              ">
+                Professional Experience
+              </span>
+            </div>
+
+            <div className="space-y-0">
+              {experiences.map((exp, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 25 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{
+                    delay: idx * 0.12,
+                    duration: 0.7,
+                  }}
+                  className="
+                    group relative
+                    border-t border-[#503126]
+                    py-9 md:py-10
+                    transition-colors duration-300
+                    hover:border-[#A20C0E]
+                  "
+                >
+                  {/* CARD TOP */}
+                  <div className="
+                    flex flex-col md:flex-row
+                    md:items-start md:justify-between
+                    gap-5 mb-6
+                  ">
                     <div className="flex items-start gap-4">
-                      <div
-                        className="
-                          p-4
-                          rounded-2xl
-                          bg-linear-to-br
-                          from-cyan-400/20
-                          to-blue-500/20
-                          text-cyan-300
-                        "
-                      >
+
+                      <div className="
+                        flex items-center justify-center
+                        w-12 h-12 shrink-0
+                        bg-[#29150F]
+                        border border-[#69352A]
+                        text-[#D21B17]
+                        transition-all duration-300
+                        group-hover:bg-[#A20C0E]
+                        group-hover:text-[#FFF0E4]
+                        group-hover:border-[#A20C0E]
+                      ">
                         {exp.icon}
                       </div>
 
                       <div>
-                        <h3 className="text-2xl font-bold text-white">
+                        <h3 className="
+                          text-xl md:text-2xl
+                          font-bold text-[#E5D9C7]
+                          tracking-tight
+                          group-hover:text-[#D8B9A3]
+                          transition-colors
+                        ">
                           {exp.title}
                         </h3>
 
-                        <p className="text-blue-400 mt-1">{exp.company}</p>
+                        <p className="
+                          text-[#C17A61]
+                          text-sm font-medium mt-2
+                        ">
+                          {exp.company}
+                        </p>
                       </div>
                     </div>
 
-                    <div
-                      className="
-                        px-4 py-2
-                        rounded-full
-                        border border-white/10
-                        bg-white/5
-                        text-gray-300
-                        text-sm
-                        w-fit
-                      "
-                    >
+                    <span className="
+                      text-[#A18F79]
+                      font-mono text-xs
+                      tracking-wide
+                      border border-[#503126]
+                      px-3 py-2 w-fit
+                      whitespace-nowrap
+                    ">
                       {exp.period}
-                    </div>
+                    </span>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-gray-400 leading-relaxed mb-6">
+                  {/* DESCRIPTION */}
+                  <p className="
+                    text-[#A18F79]
+                    text-sm md:text-base
+                    leading-[1.9]
+                    mb-7
+                  ">
                     {exp.description}
                   </p>
 
-                  {/* Skills */}
-                  <div className="flex flex-wrap gap-3">
+                  {/* SKILLS */}
+                  <div className="flex flex-wrap gap-2">
                     {exp.skills.map((skill, i) => (
-                      <motion.span
+                      <span
                         key={i}
-                        whileHover={{
-                          scale: 1.05,
-                        }}
                         className="
-                          px-4 py-2
-                          rounded-full
-                          border border-cyan-400/20
-                          bg-cyan-400/10
-                          text-cyan-300
-                          text-sm
+                          px-3 py-2
+                          bg-[#24140F]
+                          border border-[#503126]
+                          text-[#C5AD98]
+                          text-xs font-medium
                           transition-all duration-300
-                          hover:border-cyan-400/40
-                          hover:bg-cyan-400/20
+                          hover:border-[#A20C0E]
+                          hover:text-[#E5D9C7]
                         "
                       >
                         {skill}
-                      </motion.span>
+                      </span>
                     ))}
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+
+                  {/* HOVER ACCENT */}
+                  <div className="
+                    absolute bottom-0 left-0
+                    h-px w-0
+                    bg-[#C21817]
+                    group-hover:w-full
+                    transition-all duration-500
+                  " />
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* SKILLS */}
+        {/* TECHNICAL SKILLS */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          {/* Section Heading */}
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-5">
-              Technical Skillset
+
+          {/* SKILLS HEADER */}
+          <div className="mb-14">
+            <div className="flex items-center gap-3 mb-8">
+              <span className="w-2 h-2 bg-[#C21817]" />
+
+              <span className="
+                text-[#C21817] font-mono
+                text-xs tracking-[0.25em] uppercase
+              ">
+                Technical Arsenal
+              </span>
+            </div>
+
+            <h2 className="
+              text-4xl md:text-6xl
+              font-extrabold text-[#E5D9C7]
+              uppercase tracking-[-0.05em]
+              leading-tight
+            ">
+              Tools of the
+              <span className="text-[#B41413]"> Trade.</span>
             </h2>
 
-            <p className="text-gray-400 max-w-2xl mx-auto">
-              Technologies, frameworks, and concepts I use to build intelligent
-              systems and modern applications.
+            <p className="
+              text-[#A18F79]
+              max-w-2xl mt-6
+              text-sm md:text-base
+              leading-relaxed
+            ">
+              Technologies, frameworks, and engineering concepts
+              I work with to develop intelligent systems and
+              modern software applications.
             </p>
           </div>
 
-          {/* Skills Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {/* SKILLS GRID */}
+          <div className="
+            grid grid-cols-1 sm:grid-cols-2
+            lg:grid-cols-3 gap-0
+            border-l border-t border-[#503126]
+          ">
             {skills.map((skillGroup, idx) => (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 25 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{
-                  delay: idx * 0.07,
-                  duration: 0.7,
-                }}
-                whileHover={{
-                  y: -6,
+                  delay: idx * 0.08,
+                  duration: 0.6,
                 }}
                 className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-[28px]
-                  border border-white/10
-                  bg-white/5
-                  backdrop-blur-2xl
-                  p-7
-                  transition-all duration-500
-                  hover:border-cyan-400/30
-                  hover:bg-white/6
-                  hover:shadow-[0_10px_40px_rgba(34,211,238,0.06)]
+                  group relative
+                  border-r border-b border-[#503126]
+                  bg-[#1C100C]/60
+                  p-7 md:p-8
+                  transition-all duration-300
+                  hover:bg-[#25120D]
                 "
               >
-                {/* Hover Glow */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-linear-to-br from-cyan-400/5 to-blue-500/5" />
+                {/* TOP ACCENT */}
+                <div className="
+                  absolute top-0 left-0
+                  w-0 h-[2px]
+                  bg-[#C21817]
+                  group-hover:w-full
+                  transition-all duration-500
+                " />
 
-                <div className="relative z-10">
-                  {/* Header */}
-                  <div className="flex items-center gap-3 mb-6">
-                    <div
-                      className="
-                        flex items-center justify-center
-                        w-10 h-10
-                        rounded-xl
-                        bg-linear-to-br
-                        from-cyan-400/20
-                        to-blue-500/20
-                        text-cyan-300
-                      "
-                    >
-                      {skillGroup.icon}
-                    </div>
+                {/* CATEGORY HEADER */}
+                <div className="
+                  flex items-center gap-4 mb-8
+                ">
+                  <div className="
+                    w-11 h-11
+                    flex items-center justify-center
+                    bg-[#29150F]
+                    border border-[#69352A]
+                    text-[#D21B17]
+                    transition-all duration-300
+                    group-hover:bg-[#A20C0E]
+                    group-hover:text-[#FFF0E4]
+                  ">
+                    {skillGroup.icon}
+                  </div>
 
-                    <h3 className="text-xl font-bold text-white">
+                  <div>
+                    <span className="
+                      block text-[#78675A]
+                      font-mono text-[10px]
+                      tracking-[0.2em] mb-1
+                    ">
+                      CATEGORY 0{idx + 1}
+                    </span>
+
+                    <h3 className="
+                      text-lg font-bold
+                      text-[#E5D9C7]
+                    ">
                       {skillGroup.category}
                     </h3>
                   </div>
+                </div>
 
-                  {/* Skill Pills */}
-                  <div className="flex flex-wrap gap-3">
-                    {skillGroup.items.map((skill, i) => (
-                      <motion.span
-                        key={i}
-                        whileHover={{
-                          scale: 1.05,
-                        }}
-                        className="
-                          px-4 py-2
-                          rounded-full
-                          border border-white/10
-                          bg-white/5
-                          text-gray-300
-                          text-sm
-                          transition-all duration-300
-                          hover:border-cyan-400/30
-                          hover:text-cyan-300
-                        "
-                      >
-                        {skill}
-                      </motion.span>
-                    ))}
-                  </div>
+                {/* SKILL LIST */}
+                <div className="flex flex-wrap gap-2">
+                  {skillGroup.items.map((skill, i) => (
+                    <span
+                      key={i}
+                      className="
+                        px-3 py-2
+                        border border-[#503126]
+                        text-[#B5A493]
+                        text-xs font-medium
+                        transition-all duration-300
+                        hover:border-[#A20C0E]
+                        hover:text-[#E5D9C7]
+                        hover:bg-[#A20C0E]/10
+                      "
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </motion.div>
             ))}
           </div>
         </motion.div>
+
+        {/* SECTION FOOTER */}
+        <div className="
+          mt-24 pt-6
+          border-t border-[#503126]
+          flex justify-between items-center
+        ">
+          <span className="
+            font-mono text-[10px]
+            tracking-[0.2em] text-[#78675A]
+            uppercase
+          ">
+            Muhammad Raahim Rizwan
+          </span>
+
+          <span className="
+            font-mono text-[10px]
+            tracking-[0.2em] text-[#B41413]
+            uppercase
+          ">
+            End of Chapter 03
+          </span>
+        </div>
+
       </div>
     </section>
   );

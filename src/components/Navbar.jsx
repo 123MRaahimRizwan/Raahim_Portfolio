@@ -2,80 +2,98 @@ import React, { useEffect, useState } from "react";
 
 import { motion, AnimatePresence } from "framer-motion";
 
-import { GoHomeFill, GoProjectSymlink } from "react-icons/go";
+import {
+  GoHomeFill,
+  GoProjectSymlink,
+} from "react-icons/go";
 
-import { FaBlog, FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaYoutube,
+  FaBlog,
+} from "react-icons/fa";
 
-import { Sparkles } from "lucide-react";
+import {
+  UserRound,
+} from "lucide-react";
 
 const Navbar = () => {
   const [activeSection, setActiveSection] = useState("home");
-
   const [isScrolling, setIsScrolling] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolling(window.scrollY > 20);
 
-      const sections = ["home", "projects"];
+      const sections = ["home", "about", "projects"];
 
       sections.forEach((section) => {
         const el = document.getElementById(section);
 
         if (el) {
-          const top = el.offsetTop - 150;
-
+          const top = el.offsetTop - 180;
           const bottom = top + el.offsetHeight;
 
-          if (window.scrollY >= top && window.scrollY < bottom) {
+          if (
+            window.scrollY >= top &&
+            window.scrollY < bottom
+          ) {
             setActiveSection(section);
           }
         }
       });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navItems = [
     {
-      icon: <GoHomeFill size={18} />,
+      icon: <GoHomeFill size={17} />,
       label: "Home",
       link: "#home",
       section: "home",
     },
-
+    {
+      icon: <UserRound size={17} />,
+      label: "About",
+      link: "#about",
+      section: "about",
+    },
     {
       icon: <GoProjectSymlink size={18} />,
       label: "Projects",
       link: "#projects",
       section: "projects",
     },
-
     {
-      icon: <FaGithub size={18} />,
+      icon: <FaGithub size={17} />,
       label: "GitHub",
       link: "https://github.com/123MRaahimRizwan",
       external: true,
     },
-
     {
-      icon: <FaLinkedin size={18} />,
+      icon: <FaLinkedin size={17} />,
       label: "LinkedIn",
       link: "https://www.linkedin.com/in/muhammad-raahim-rizwan",
       external: true,
     },
-
     {
-      icon: <FaYoutube size={18} />,
+      icon: <FaYoutube size={17} />,
       label: "YouTube",
       link: "https://www.youtube.com/@programmingwithraahim",
       external: true,
     },
     {
-      icon: <FaBlog size={18} />,
+      icon: <FaBlog size={16} />,
       label: "Blogs",
       link: "https://medium.com/@rizwan4601146",
       external: true,
@@ -84,205 +102,145 @@ const Navbar = () => {
 
   return (
     <motion.nav
-      initial={{
-        opacity: 0,
-        y: -30,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.7,
-      }}
+      initial={{ opacity: 0, y: -25 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7 }}
       className="
-        fixed
-        top-6
-        left-1/2
-        -translate-x-1/2
-        z-50
-        w-full
-        px-4
-        flex
-        justify-center
+        fixed top-5 left-1/2 -translate-x-1/2
+        z-50 w-full px-3
+        flex justify-center
+        font-poppins
       "
     >
       <motion.div
         animate={{
-          backdropFilter: isScrolling ? "blur(24px)" : "blur(18px)",
-
           backgroundColor: isScrolling
-            ? "rgba(255,255,255,0.08)"
-            : "rgba(255,255,255,0.05)",
+            ? "rgba(17,9,7,0.96)"
+            : "rgba(28,16,12,0.85)",
 
           borderColor: isScrolling
-            ? "rgba(255,255,255,0.14)"
-            : "rgba(255,255,255,0.08)",
+            ? "rgba(128,53,43,0.55)"
+            : "rgba(80,49,38,0.55)",
+
+          boxShadow: isScrolling
+            ? "0 12px 45px rgba(0,0,0,0.55)"
+            : "0 8px 30px rgba(0,0,0,0.25)",
         }}
-        transition={{
-          duration: 0.3,
-        }}
+        transition={{ duration: 0.3 }}
         className="
-          relative
-          overflow-hidden
-          flex
-          items-center
-          gap-2
-          px-3
-          py-3
+          relative overflow-visible
+          flex items-center justify-center
+          gap-0.5 sm:gap-1
+          px-2 py-2
           rounded-full
           border
-          bg-white/4
           backdrop-blur-2xl
-          shadow-[0_8px_40px_rgba(0,0,0,0.25)]
         "
       >
-        {/* Glow Background */}
-        <div className="absolute inset-0 bg-linear-to-r from-cyan-400/3 via-blue-500/3 to-indigo-500/3" />
-
-        {/* Floating Blur */}
-        <motion.div
-          animate={{
-            x: [0, 20, -10, 0],
-            y: [0, -10, 10, 0],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            -top-10
-            -right-10
-            w-24
-            h-24
-            bg-cyan-400/10
-            rounded-full
-            blur-3xl
-          "
-        />
+        {/* Subtle atmospheric glow */}
+        <div className="
+          absolute inset-0 rounded-full
+          bg-gradient-to-r
+          from-[#A20C0E]/[0.06]
+          via-transparent
+          to-[#A20C0E]/[0.06]
+          pointer-events-none
+        " />
 
         {navItems.map((item, index) => {
-          const isActive = activeSection === item.section;
+          const isActive =
+            activeSection === item.section &&
+            !item.external;
 
           return (
             <motion.a
               key={index}
               href={item.link}
               target={item.external ? "_blank" : "_self"}
-              rel={item.external ? "noopener noreferrer" : ""}
-              whileHover={{
-                y: -2,
-                scale: 1.05,
-              }}
-              whileTap={{
-                scale: 0.96,
-              }}
-              className="
-                relative
-                group
-              "
+              rel={
+                item.external
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+              aria-label={item.label}
+              aria-current={
+                isActive ? "page" : undefined
+              }
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="relative group"
             >
-              {/* Active Background */}
+              {/* Active background */}
               <AnimatePresence>
                 {isActive && (
                   <motion.div
                     layoutId="active-pill"
-                    initial={{
-                      opacity: 0,
-                    }}
-                    animate={{
-                      opacity: 1,
-                    }}
-                    exit={{
-                      opacity: 0,
-                    }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
                     transition={{
                       type: "spring",
-                      stiffness: 280,
-                      damping: 24,
+                      stiffness: 300,
+                      damping: 28,
                     }}
                     className="
-                      absolute
-                      inset-0
-                      rounded-full
-                      bg-linear-to-r
-                      from-cyan-400
-                      to-blue-500
-                      shadow-[0_0_25px_rgba(34,211,238,0.35)]
+                      absolute inset-0 rounded-full
+                      bg-[#A20C0E]
+                      shadow-[0_0_20px_rgba(162,12,14,0.25)]
                     "
                   />
                 )}
               </AnimatePresence>
 
-              {/* Item */}
+              {/* Navigation item */}
               <div
                 className={`
-                  relative
-                  flex
-                  items-center
-                  justify-center
+                  relative z-10
+                  flex items-center justify-center
                   gap-2
-                  px-4
+                  px-3 sm:px-4
                   py-3
                   rounded-full
-                  transition-all
-                  duration-300
-
+                  transition-all duration-300
                   ${
                     isActive
-                      ? "text-white"
-                      : "text-gray-300 hover:text-white hover:bg-white/6"
+                      ? "text-[#FFF0E4]"
+                      : "text-[#A18F79] hover:text-[#E5D9C7] hover:bg-[#503126]/40"
                   }
                 `}
               >
-                <span className="relative z-10">{item.icon}</span>
+                <span className="shrink-0">
+                  {item.icon}
+                </span>
 
-                {/* Active Dot */}
-                {isActive && (
-                  <motion.div layoutId="active-dot" className="relative z-10">
-                    <Sparkles size={12} className="text-white" />
-                  </motion.div>
-                )}
+                <span className="
+                  hidden sm:block
+                  text-xs font-medium
+                  tracking-wide
+                ">
+                  {item.label}
+                </span>
               </div>
 
-              {/* Tooltip */}
-              <motion.div
-                initial={{
-                  opacity: 0,
-                  y: 10,
-                }}
-                whileHover={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.2,
-                }}
-                className="
-                  absolute
-                  bottom-full
-                  left-1/2
-                  -translate-x-1/2
-                  mb-3
-                  px-3
-                  py-1.5
-                  rounded-xl
-                  border border-white/10
-                  bg-black/40
-                  backdrop-blur-xl
-                  text-xs
-                  text-white
-                  font-medium
-                  whitespace-nowrap
-                  pointer-events-none
-                  opacity-0
-                  group-hover:opacity-100
-                "
-              >
+              {/* Tooltip for smaller screens */}
+              <div className="
+                absolute bottom-full left-1/2
+                -translate-x-1/2 mb-3
+                px-3 py-1.5
+                rounded-lg
+                border border-[#503126]
+                bg-[#1C100C]
+                text-[#E5D9C7]
+                text-xs font-medium
+                whitespace-nowrap
+                opacity-0
+                group-hover:opacity-100
+                transition-opacity duration-200
+                pointer-events-none
+                sm:hidden
+              ">
                 {item.label}
-              </motion.div>
+              </div>
             </motion.a>
           );
         })}

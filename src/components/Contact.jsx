@@ -2,9 +2,7 @@ import React, { useState, useRef } from "react";
 import emailjs from "@emailjs/browser";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaGithub, FaLinkedin, FaYoutube } from "react-icons/fa";
-
 import { IoSend, IoMail, IoSparkles } from "react-icons/io5";
-
 import { FaMapPin } from "react-icons/fa6";
 
 const Contact = () => {
@@ -29,18 +27,18 @@ const Contact = () => {
     e.preventDefault();
 
     setIsSubmitting(true);
+    setSubmitStatus(null);
 
     emailjs
       .sendForm(
         import.meta.env.VITE_EMAIL_JS_SERVICE_ID,
         import.meta.env.VITE_EMAIL_JS_TEMPLATE_ID,
         formRef.current,
-        import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY,
+        import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY
       )
       .then(
         () => {
           setSubmitStatus("success");
-
           formRef.current.reset();
 
           setFormData({
@@ -53,47 +51,43 @@ const Contact = () => {
 
           setTimeout(() => {
             setSubmitStatus(null);
-          }, 4000);
+          }, 5000);
         },
         (error) => {
           console.error(error);
-
           setSubmitStatus("error");
           setIsSubmitting(false);
-        },
+        }
       );
   };
 
   const contactInfo = [
     {
-      icon: <IoMail size={22} />,
+      icon: <IoMail size={21} />,
       label: "Email",
       value: "raahimrizwantcs@gmail.com",
       href: "mailto:raahimrizwantcs@gmail.com",
-      color: "from-blue-500/20 to-cyan-400/20",
     },
     {
-      icon: <FaMapPin size={20} />,
+      icon: <FaMapPin size={19} />,
       label: "Location",
       value: "Karachi, Pakistan",
-      href: "#",
-      color: "from-cyan-500/20 to-indigo-500/20",
     },
   ];
 
   const socialLinks = [
     {
-      icon: <FaGithub size={18} />,
+      icon: <FaGithub size={19} />,
       href: "https://github.com/123MRaahimRizwan",
       label: "GitHub",
     },
     {
-      icon: <FaLinkedin size={18} />,
+      icon: <FaLinkedin size={19} />,
       href: "https://www.linkedin.com/in/muhammad-raahim-rizwan",
       label: "LinkedIn",
     },
     {
-      icon: <FaYoutube size={18} />,
+      icon: <FaYoutube size={19} />,
       href: "https://www.youtube.com/@programmingwithraahim",
       label: "YouTube",
     },
@@ -102,281 +96,198 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="
-        relative
-        min-h-screen
-        overflow-hidden
-        px-6
-        md:px-12
-        py-32
-        bg-[#050816]
-      "
+      className="relative min-h-screen overflow-hidden bg-[#110907] px-6 py-28 md:px-12 md:py-36"
     >
       {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Grid */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="
-            absolute inset-0
-            bg-[linear-linear(rgba(255,255,255,0.03)_1px,transparent_1px),linear-linear(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)]
-            bg-size[50px_50px]
-          "
-        />
-
-        {/* Glow Orbs */}
-        <motion.div
-          animate={{
-            x: [0, 40, -20, 0],
-            y: [0, -20, 20, 0],
+          className="absolute inset-0 opacity-[0.025]"
+          style={{
+            backgroundImage:
+              "linear-gradient(#E5D9C7 1px, transparent 1px), linear-gradient(90deg, #E5D9C7 1px, transparent 1px)",
+            backgroundSize: "65px 65px",
           }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            top-[-10%]
-            right-[-10%]
-            w-105
-            h-105
-            rounded-full
-            bg-blue-500/10
-            blur-3xl
-          "
         />
 
         <motion.div
           animate={{
-            x: [0, -40, 20, 0],
-            y: [0, 20, -20, 0],
+            x: [0, 35, -15, 0],
+            y: [0, -20, 15, 0],
           }}
           transition={{
             duration: 14,
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="
-            absolute
-            bottom-[-10%]
-            left-[-10%]
-            w-105
-            h-105
-            rounded-full
-            bg-cyan-500/10
-            blur-3xl
-          "
+          className="absolute -right-40 -top-32 h-[500px] w-[500px] rounded-full bg-[#A20C0E]/[0.09] blur-[140px]"
         />
 
-        {/* Noise */}
-        {/* <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-linears.vercel.app/noise.svg')]" /> */}
+        <motion.div
+          animate={{
+            x: [0, -30, 20, 0],
+            y: [0, 20, -15, 0],
+          }}
+          transition={{
+            duration: 16,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -bottom-40 -left-40 h-[450px] w-[450px] rounded-full bg-[#A20C0E]/[0.07] blur-[130px]"
+        />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <div className="relative z-10 mx-auto max-w-7xl">
+
         {/* HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-24"
+          className="mb-20 text-center md:mb-24"
         >
-          {/* Badge */}
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2
-              px-5 py-2
-              rounded-full
-              border border-cyan-400/20
-              bg-cyan-400/10
-              backdrop-blur-xl
-              text-sm
-              text-cyan-300
-              mb-8
-            "
-          >
-            <IoSparkles size={16} />
+          <div className="mb-8 inline-flex items-center gap-2 border border-[#503126] bg-[#1C100C] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A88B]">
+            <IoSparkles size={15} className="text-[#B41413]" />
             Get In Touch
           </div>
 
-          {/* Heading */}
-          <h1
-            className="
-              text-5xl
-              md:text-7xl
-              font-black
-              tracking-tight
-              leading-none
-              text-white
-              mb-6
-            "
-          >
+          <h1 className="font-poppins text-5xl font-extrabold leading-[1.08] tracking-tight text-[#E5D9C7] md:text-7xl">
             Let's Build
             <br />
             Something{" "}
-            <span className="bg-linear-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-              Extraordinary
+            <span className="text-[#A20C0E]">
+              Extraordinary.
             </span>
           </h1>
 
-          {/* Description */}
-          <p
-            className="
-              max-w-3xl
-              mx-auto
-              text-gray-400
-              text-lg
-              md:text-xl
-              leading-relaxed
-            "
-          >
-            Whether you have a project idea, collaboration opportunity,
-            freelance work, or simply want to connect — I'm always open to
-            meaningful conversations and innovative ideas.
+          <p className="mx-auto mt-8 max-w-2xl font-poppins text-sm leading-7 text-[#A18F79] md:text-base">
+            Have a project idea, collaboration opportunity, or simply
+            want to connect? I'm always open to meaningful conversations
+            and ambitious ideas.
           </p>
+
+          <div className="mt-9 flex items-center justify-center gap-3">
+            <div className="h-px w-12 bg-[#503126]" />
+            <div className="h-1.5 w-1.5 rotate-45 bg-[#A20C0E]" />
+            <div className="h-px w-12 bg-[#503126]" />
+          </div>
         </motion.div>
 
         {/* MAIN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[0.9fr_1.1fr] lg:gap-9">
+
           {/* LEFT PANEL */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="
-              relative
-              overflow-hidden
-              rounded-4xl
-              border border-white/10
-              bg-white/5
-              backdrop-blur-2xl
-              p-8 md:p-10
-              shadow-[0_0_60px_rgba(59,130,246,0.08)]
-            "
+            className="relative overflow-hidden border border-[#503126]/70 bg-[#1C100C] p-7 md:p-10"
           >
-            {/* Shine */}
-            <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+            {/* Decorative accent */}
+            <div className="absolute right-0 top-0 h-28 w-28 bg-[#A20C0E]/[0.07] blur-3xl" />
+            <div className="absolute left-0 top-0 h-1 w-20 bg-[#A20C0E]" />
 
             <div className="relative z-10">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              <span className="font-poppins text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A20C0E]">
+                01 / Let's Connect
+              </span>
+
+              <h2 className="mt-5 font-poppins text-2xl font-bold text-[#E5D9C7] md:text-3xl">
                 Contact Information
               </h2>
 
-              <p className="text-gray-400 leading-relaxed mb-10">
-                I enjoy collaborating on AI products, modern web applications,
-                and creative digital experiences that push boundaries.
+              <p className="mt-4 max-w-md font-poppins text-sm leading-7 text-[#A18F79]">
+                I enjoy collaborating on AI products, modern web
+                applications, and creative digital experiences that
+                push boundaries.
               </p>
 
-              {/* Contact Items */}
-              <div className="space-y-5">
-                {contactInfo.map((item, idx) => (
-                  <motion.a
-                    key={idx}
-                    href={item.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      delay: idx * 0.1,
-                      duration: 0.7,
-                    }}
-                    whileHover={{
-                      y: -4,
-                    }}
-                    className="
-                      group
-                      relative
-                      overflow-hidden
-                      flex
-                      items-center
-                      gap-5
-                      p-5
-                      rounded-2xl
-                      border border-white/10
-                      bg-white/4
-                      transition-all duration-500
-                      hover:border-cyan-400/30
-                      hover:bg-white/6
-                    "
-                  >
-                    <div
-                      className={`
-                        flex items-center justify-center
-                        w-14 h-14
-                        rounded-2xl
-                        bg-linear-to-br
-                        ${item.color}
-                        text-cyan-300
-                      `}
+              {/* CONTACT DETAILS */}
+              <div className="mt-10 space-y-4">
+                {contactInfo.map((item, idx) => {
+                  const Content = (
+                    <>
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center border border-[#503126] bg-[#110907] text-[#B41413] transition-all duration-300 group-hover:border-[#A20C0E]/60 group-hover:bg-[#A20C0E]/10">
+                        {item.icon}
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="font-poppins text-[10px] font-semibold uppercase tracking-[0.2em] text-[#705B49]">
+                          {item.label}
+                        </p>
+
+                        <p className="mt-1 break-all font-poppins text-sm font-medium text-[#E5D9C7] transition-colors group-hover:text-[#D7B99D]">
+                          {item.value}
+                        </p>
+                      </div>
+                    </>
+                  );
+
+                  const className =
+                    "group flex items-center gap-5 border border-[#503126]/60 bg-[#110907]/70 p-4 transition-all duration-300 hover:border-[#A20C0E]/50 hover:bg-[#24130E]";
+
+                  return item.href ? (
+                    <motion.a
+                      key={idx}
+                      href={item.href}
+                      whileHover={{ x: 5 }}
+                      className={className}
                     >
-                      {item.icon}
-                    </div>
-
-                    <div>
-                      <p className="text-xs uppercase tracking-[0.2em] text-gray-500 mb-1">
-                        {item.label}
-                      </p>
-
-                      <p className="text-white font-medium">{item.value}</p>
-                    </div>
-                  </motion.a>
-                ))}
+                      {Content}
+                    </motion.a>
+                  ) : (
+                    <motion.div
+                      key={idx}
+                      whileHover={{ x: 5 }}
+                      className={className}
+                    >
+                      {Content}
+                    </motion.div>
+                  );
+                })}
               </div>
 
-              {/* Divider */}
-              <div className="my-10 border-t border-white/10" />
+              {/* DIVIDER */}
+              <div className="my-10 h-px bg-[#503126]/70" />
 
-              {/* Socials */}
+              {/* SOCIAL LINKS */}
               <div>
-                <p className="text-sm uppercase tracking-[0.2em] text-gray-500 mb-5">
-                  Connect With Me
+                <p className="font-poppins text-[10px] font-semibold uppercase tracking-[0.25em] text-[#705B49]">
+                  Find Me Elsewhere
                 </p>
 
-                <div className="flex gap-4">
+                <div className="mt-5 flex flex-wrap gap-3">
                   {socialLinks.map((social, idx) => (
                     <motion.a
                       key={idx}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      initial={{ opacity: 0, y: 20 }}
+                      aria-label={social.label}
+                      title={social.label}
+                      initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
-                      transition={{
-                        delay: idx * 0.1,
-                        duration: 0.7,
-                      }}
-                      whileHover={{
-                        scale: 1.08,
-                        y: -5,
-                      }}
-                      whileTap={{
-                        scale: 0.95,
-                      }}
-                      className="
-                        group
-                        relative
-                        overflow-hidden
-                        flex items-center justify-center
-                        w-14 h-14
-                        rounded-2xl
-                        border border-white/10
-                        bg-white/5
-                        text-gray-300
-                        transition-all duration-300
-                        hover:border-cyan-400/30
-                        hover:text-white
-                      "
+                      transition={{ delay: idx * 0.1 }}
+                      whileHover={{ y: -5, scale: 1.04 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="flex h-12 w-12 items-center justify-center border border-[#503126] bg-[#110907] text-[#A18F79] transition-all duration-300 hover:border-[#A20C0E] hover:bg-[#A20C0E]/10 hover:text-[#E5D9C7]"
                     >
-                      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-linear-to-br from-cyan-400/10 to-blue-500/10" />
-
-                      <div className="relative z-10">{social.icon}</div>
+                      {social.icon}
                     </motion.a>
                   ))}
                 </div>
+              </div>
+
+              {/* BOTTOM NOTE */}
+              <div className="mt-12 border-l-2 border-[#A20C0E] pl-4">
+                <p className="font-poppins text-xs leading-6 text-[#A18F79]">
+                  Great things begin with a conversation.
+                  <span className="block text-[#E5D9C7]">
+                    Let's make something meaningful.
+                  </span>
+                </p>
               </div>
             </div>
           </motion.div>
@@ -385,186 +296,167 @@ const Contact = () => {
           <motion.form
             ref={formRef}
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 35 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="
-              relative
-              overflow-hidden
-              rounded-4xl
-              border border-white/10
-              bg-white/5
-              backdrop-blur-2xl
-              p-8 md:p-10
-              shadow-[0_0_60px_rgba(59,130,246,0.08)]
-            "
+            className="relative overflow-hidden border border-[#503126]/70 bg-[#1C100C] p-7 md:p-10"
           >
-            {/* Shine */}
-            <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute right-0 top-0 h-1 w-24 bg-[#A20C0E]" />
 
-            <div className="relative z-10 space-y-7">
-              {/* Name */}
-              <div className="space-y-3">
-                <label className="text-sm uppercase tracking-wide text-gray-300">
-                  Your Name
-                </label>
+            <div className="relative z-10">
+              <span className="font-poppins text-[10px] font-semibold uppercase tracking-[0.25em] text-[#A20C0E]">
+                02 / Your Message
+              </span>
 
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Michael Jackson"
-                  className="
-                    w-full
-                    rounded-2xl
-                    border border-white/10
-                    bg-black/20
-                    px-6 py-5
-                    text-white
-                    placeholder:text-gray-500
-                    outline-none
-                    transition-all duration-300
-                    focus:border-cyan-400/40
-                    focus:bg-black/30
-                    focus:shadow-[0_0_25px_rgba(34,211,238,0.12)]
-                  "
-                />
-              </div>
+              <h2 className="mt-5 font-poppins text-2xl font-bold text-[#E5D9C7] md:text-3xl">
+                Send Me a Message
+              </h2>
 
-              {/* Email */}
-              <div className="space-y-3">
-                <label className="text-sm uppercase tracking-wide text-gray-300">
-                  Your Email
-                </label>
+              <p className="mt-3 font-poppins text-sm leading-7 text-[#A18F79]">
+                Tell me what you're working on. I'd love to hear about it.
+              </p>
 
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="mj@example.com"
-                  className="
-                    w-full
-                    rounded-2xl
-                    border border-white/10
-                    bg-black/20
-                    px-6 py-5
-                    text-white
-                    placeholder:text-gray-500
-                    outline-none
-                    transition-all duration-300
-                    focus:border-cyan-400/40
-                    focus:bg-black/30
-                    focus:shadow-[0_0_25px_rgba(34,211,238,0.12)]
-                  "
-                />
-              </div>
+              <div className="mt-9 space-y-7">
 
-              {/* Message */}
-              <div className="space-y-3">
-                <label className="text-sm uppercase tracking-wide text-gray-300">
-                  Your Message
-                </label>
-
-                <textarea
-                  rows="6"
-                  name="message"
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  placeholder="Tell me about your project or idea... Hee Heee... Shamone!"
-                  className="
-                    w-full
-                    rounded-2xl
-                    border border-white/10
-                    bg-black/20
-                    px-6 py-5
-                    text-white
-                    placeholder:text-gray-500
-                    outline-none
-                    resize-none
-                    transition-all duration-300
-                    focus:border-cyan-400/40
-                    focus:bg-black/30
-                    focus:shadow-[0_0_25px_rgba(34,211,238,0.12)]
-                  "
-                />
-              </div>
-
-              {/* Success Message */}
-              <AnimatePresence>
-                {submitStatus && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className="
-                      rounded-2xl
-                      border border-emerald-400/20
-                      bg-emerald-500/10
-                      px-5 py-4
-                      text-emerald-300
-                      text-sm
-                    "
+                {/* NAME */}
+                <div className="space-y-3">
+                  <label
+                    htmlFor="contact-name"
+                    className="font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A88B]"
                   >
-                    ✓ Message successfully sent. I’ll get back to you soon.
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    Your Name
+                  </label>
 
-              {/* Submit */}
-              <motion.button
-                type="submit"
-                disabled={isSubmitting}
-                whileHover={{
-                  scale: 1.02,
-                }}
-                whileTap={{
-                  scale: 0.98,
-                }}
-                className="
-                  group
-                  relative
-                  overflow-hidden
-                  w-full
-                  rounded-2xl
-                  bg-linear-to-r
-                  from-cyan-400
-                  via-blue-500
-                  to-indigo-500
-                  py-5
-                  text-lg
-                  font-semibold
-                  text-white
-                  shadow-[0_10px_40px_rgba(59,130,246,0.35)]
-                  transition-all duration-300
-                  disabled:opacity-60
-                  disabled:cursor-not-allowed
-                "
-              >
-                <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <input
+                    id="contact-name"
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Enter your name"
+                    className="w-full border border-[#503126]/70 bg-[#110907] px-5 py-4 font-poppins text-sm text-[#E5D9C7] placeholder:text-[#705B49] outline-none transition-all duration-300 focus:border-[#A20C0E] focus:shadow-[0_0_20px_rgba(162,12,14,0.10)]"
+                  />
+                </div>
 
-                <span className="relative flex items-center justify-center gap-3">
-                  {isSubmitting ? "Sending Message..." : "Send Message"}
+                {/* EMAIL */}
+                <div className="space-y-3">
+                  <label
+                    htmlFor="contact-email"
+                    className="font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A88B]"
+                  >
+                    Your Email
+                  </label>
 
-                  <motion.div
-                    animate={isSubmitting ? { x: [0, 4, 0] } : {}}
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="you@example.com"
+                    className="w-full border border-[#503126]/70 bg-[#110907] px-5 py-4 font-poppins text-sm text-[#E5D9C7] placeholder:text-[#705B49] outline-none transition-all duration-300 focus:border-[#A20C0E] focus:shadow-[0_0_20px_rgba(162,12,14,0.10)]"
+                  />
+                </div>
+
+                {/* MESSAGE */}
+                <div className="space-y-3">
+                  <label
+                    htmlFor="contact-message"
+                    className="font-poppins text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C9A88B]"
+                  >
+                    Your Message
+                  </label>
+
+                  <textarea
+                    id="contact-message"
+                    rows={6}
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell me about your project or idea..."
+                    className="w-full resize-none border border-[#503126]/70 bg-[#110907] px-5 py-4 font-poppins text-sm leading-7 text-[#E5D9C7] placeholder:text-[#705B49] outline-none transition-all duration-300 focus:border-[#A20C0E] focus:shadow-[0_0_20px_rgba(162,12,14,0.10)]"
+                  />
+                </div>
+
+                {/* STATUS */}
+                <AnimatePresence mode="wait">
+                  {submitStatus && (
+                    <motion.div
+                      key={submitStatus}
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className={`border px-5 py-4 font-poppins text-sm ${
+                        submitStatus === "success"
+                          ? "border-emerald-500/30 bg-emerald-500/[0.07] text-emerald-300"
+                          : "border-[#A20C0E]/50 bg-[#A20C0E]/[0.08] text-[#E5A19B]"
+                      }`}
+                    >
+                      {submitStatus === "success"
+                        ? "✓ Message sent successfully. I'll get back to you soon."
+                        : "Something went wrong. Please try again or contact me directly by email."}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* SUBMIT BUTTON */}
+                <motion.button
+                  type="submit"
+                  disabled={isSubmitting}
+                  whileHover={!isSubmitting ? { y: -3 } : {}}
+                  whileTap={!isSubmitting ? { scale: 0.98 } : {}}
+                  className="group relative flex w-full items-center justify-center gap-3 overflow-hidden bg-[#A20C0E] px-6 py-5 font-poppins text-sm font-semibold tracking-wide text-[#FFF1E5] shadow-[0_8px_30px_rgba(162,12,14,0.18)] transition-all duration-300 hover:bg-[#C01818] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <span className="absolute inset-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-[100%]" />
+
+                  <span className="relative">
+                    {isSubmitting ? "Sending Message..." : "Send Message"}
+                  </span>
+
+                  <motion.span
+                    className="relative"
+                    animate={
+                      isSubmitting
+                        ? { x: [0, 4, 0] }
+                        : {}
+                    }
                     transition={{
-                      duration: 1,
-                      repeat: Infinity,
+                      duration: 0.8,
+                      repeat: isSubmitting ? Infinity : 0,
                     }}
                   >
-                    <IoSend size={20} />
-                  </motion.div>
-                </span>
-              </motion.button>
+                    <IoSend size={18} />
+                  </motion.span>
+                </motion.button>
+
+                <p className="text-center font-poppins text-[10px] uppercase tracking-[0.15em] text-[#705B49]">
+                  Your message will be sent directly to my inbox.
+                </p>
+              </div>
             </div>
           </motion.form>
         </div>
+
+        {/* FOOTER */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mt-20 flex flex-col items-center justify-between gap-4 border-t border-[#503126]/70 pt-8 text-center sm:flex-row sm:text-left"
+        >
+          <p className="font-poppins text-[10px] uppercase tracking-[0.2em] text-[#705B49]">
+            © {new Date().getFullYear()} · All Rights Reserved
+          </p>
+
+          <p className="font-poppins text-[10px] uppercase tracking-[0.2em] text-[#705B49]">
+            Designed with Intent. Built with Purpose.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

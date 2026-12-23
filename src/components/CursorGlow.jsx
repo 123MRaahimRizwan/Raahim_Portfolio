@@ -2,32 +2,63 @@ import React, { useEffect, useRef } from "react";
 
 const CursorGlow = () => {
   const glowRef = useRef(null);
+  const animationRef = useRef(null);
 
   useEffect(() => {
+    // Skip cursor glow on touch-based devices
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
     const handleMouseMove = (e) => {
       if (!glowRef.current) return;
 
-      glowRef.current.style.left = e.clientX + "px";
-      glowRef.current.style.top = e.clientY + "px";
+      const { clientX, clientY } = e;
+
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+
+      animationRef.current = requestAnimationFrame(() => {
+        if (!glowRef.current) return;
+
+        glowRef.current.style.transform = `
+          translate3d(${clientX}px, ${clientY}px, 0)
+          translate(-50%, -50%)
+        `;
+      });
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+
+      if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
   }, []);
 
   return (
     <div
       ref={glowRef}
+      aria-hidden="true"
       className="
         pointer-events-none
         fixed
-        w-8 h-8
-        rounded-full
-        bg-blue-400/30
-        blur-xl
-        -translate-x-1/2 -translate-y-1/2
+        left-0
+        top-0
         z-30
-        transition-all duration-75
+        hidden
+        h-32
+        w-32
+        rounded-full
+        bg-[#A20C0E]/15
+        opacity-70
+        blur-[55px]
+        will-change-transform
+        md:block
       "
     />
   );

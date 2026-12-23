@@ -9,6 +9,7 @@ import {
   BrainCircuit,
   Globe,
 } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 
 const Projects = () => {
   const [filter, setFilter] = useState("all");
@@ -16,66 +17,49 @@ const Projects = () => {
   const projects = [
     {
       image: "/images/aqi.png",
-
       title: "Karachi AQI Forecasting System",
-
       category: "ML/MLOps",
-
-      icon: <Layers3 size={18} />,
-
+      icon: <Layers3 size={17} />,
       description:
         "An end-to-end Machine Learning + MLOps pipeline for forecasting Air Quality Index (AQI) in Karachi using automated feature engineering, model training, GitHub Actions CI/CD, MongoDB model registry, and a live Streamlit dashboard.",
-
       link: "https://github.com/123MRaahimRizwan/AQI_Prediction_10_Pearls",
     },
-
     {
       image: "/images/threat_analyzer.png",
-
       title: "Threat Intelligence System",
-
       category: "AI/Security",
-
-      icon: <ShieldCheck size={18} />,
-
+      icon: <ShieldCheck size={17} />,
       description:
         "A RAG-based threat intelligence system that detects anomalies in server logs and provides contextualized security alerts with LLM-generated mitigation plans and performance analytics.",
-
       link: "https://github.com/123MRaahimRizwan/SENTEC-Security-Analyzer",
     },
-
     {
       image: "/images/chatbot.png",
-
       title: "AI Chatbot for NED University",
-
       category: "AI/RAG",
-
-      icon: <BrainCircuit size={18} />,
-
+      icon: <BrainCircuit size={17} />,
       description:
         "A production-ready Retrieval-Augmented Generation chatbot built to help students and outsiders explore everything about NED University with accurate AI-powered responses.",
-
       link: "https://github.com/123MRaahimRizwan/NED-Chatbot",
     },
-
     {
       image: "/images/youtube_clone.png",
-
       title: "YouTube Clone",
-
       category: "Web Dev",
-
-      icon: <Globe size={18} />,
-
+      icon: <Globe size={17} />,
       description:
         "A fully responsive YouTube clone built with ReactJS and Material UI featuring API-driven video search, playback, dynamic routing, and modern UI interactions.",
-
       link: "https://github.com/123MRaahimRizwan/YouTube-Clone",
     },
   ];
 
-  const categories = ["all", "ML/MLOps", "AI/Security", "AI/RAG", "Web Dev"];
+  const categories = [
+    "all",
+    "ML/MLOps",
+    "AI/Security",
+    "AI/RAG",
+    "Web Dev",
+  ];
 
   const filteredProjects =
     filter === "all"
@@ -86,431 +70,416 @@ const Projects = () => {
     <section
       id="projects"
       className="
-        relative
-        overflow-hidden
-        min-h-screen
-        px-6
-        md:px-12
-        py-32
-        bg-[#050816]
+        relative min-h-screen overflow-hidden
+        bg-[#110907] px-6 md:px-12
+        py-28 md:py-36 font-poppins
       "
     >
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Grid */}
-        <div
-          className="
-            absolute inset-0
-            bg-[linear-linear(rgba(255,255,255,0.03)_1px,transparent_1px),linear-linear(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)]
-            bg-size-[50px_50px]
-          "
-        />
+      {/* BACKGROUND ATMOSPHERE */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
 
-        {/* Glow */}
-        <motion.div
-          animate={{
-            x: [0, 30, -20, 0],
-            y: [0, -20, 30, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            top-[-10%]
-            right-[-10%]
-            w-112.5
-            h-112.5
-            rounded-full
-            bg-blue-500/10
-            blur-3xl
-          "
-        />
+        <div className="
+          absolute top-[-10%] right-[-10%]
+          w-[550px] h-[550px]
+          rounded-full bg-[#8F2117]/10 blur-[150px]
+        " />
 
-        <motion.div
-          animate={{
-            x: [0, -40, 20, 0],
-            y: [0, 40, -10, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="
-            absolute
-            bottom-[-10%]
-            left-[-10%]
-            w-112.5
-            h-112.5
-            rounded-full
-            bg-cyan-500/10
-            blur-3xl
-          "
-        />
+        <div className="
+          absolute bottom-[-10%] left-[-10%]
+          w-[500px] h-[500px]
+          rounded-full bg-[#66331F]/10 blur-[150px]
+        " />
 
-        {/* Noise */}
-        {/* <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-linears.vercel.app/noise.svg')]" /> */}
+        <div className="
+          absolute inset-0 opacity-[0.025]
+          bg-[linear-gradient(rgba(220,200,180,0.3)_1px,transparent_1px),linear-gradient(90deg,rgba(220,200,180,0.3)_1px,transparent_1px)]
+          bg-[size:80px_80px]
+        " />
+
+        <div className="
+          absolute top-0 left-0 w-full h-px
+          bg-gradient-to-r from-transparent via-[#80352B]/40 to-transparent
+        " />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* HEADER */}
+
+        {/* SECTION HEADER */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="
-            flex
-            flex-col
-            items-center
-            text-center
-            mb-24
-          "
+          className="mb-16 md:mb-20"
         >
-          {/* Badge */}
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2
-              px-5 py-2
-              rounded-full
-              border border-cyan-400/20
-              bg-cyan-400/10
-              backdrop-blur-xl
-              text-sm
-              text-cyan-300
-              mb-8
-            "
-          >
-            <Sparkles size={16} />
-            Featured Work
+          <div className="flex items-center gap-4 mb-8">
+            <span className="
+              text-[#D21B17] font-mono
+              text-xs tracking-[0.3em]
+            ">
+              04 / SELECTED WORKS
+            </span>
+
+            <div className="h-px w-20 bg-[#69352A]" />
+
+            <span className="
+              text-[#78675A] text-xs
+              tracking-[0.2em] uppercase
+            ">
+              Projects & Experiments
+            </span>
           </div>
 
-          {/* Heading */}
-          <h1
-            className="
-              text-5xl
-              md:text-7xl
-              font-black
-              tracking-tight
-              leading-none
-              text-white
-              mb-6
-            "
-          >
-            Shipped
-            <br />
-            <span className="bg-linear-to-r from-cyan-300 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-              Projects
-            </span>
-          </h1>
+          <div className="
+            flex flex-col lg:flex-row
+            lg:items-end justify-between gap-8
+          ">
+            <div>
+              <h1 className="
+                text-5xl sm:text-6xl md:text-8xl
+                font-extrabold uppercase
+                tracking-[-0.055em]
+                leading-[0.95]
+                text-[#E5D9C7]
+              ">
+                Selected
+                <br />
+                <span className="text-[#B41413]">
+                  Works.
+                </span>
+              </h1>
+            </div>
 
-          {/* Description */}
-          <p
-            className="
-              max-w-3xl
-              text-gray-400
-              text-lg
-              md:text-xl
-              leading-relaxed
-            "
-          >
-            A curated collection of AI systems, machine learning pipelines,
-            intelligent applications, and immersive web experiences built with
-            scalability and innovation in mind.
-          </p>
+            <div className="max-w-xl">
+              <p className="
+                text-[#A18F79]
+                text-base md:text-lg
+                leading-[1.9]
+              ">
+                A collection of engineering projects exploring
+                artificial intelligence, machine learning,
+                intelligent automation, and modern software
+                development. Each project represents an idea
+                transformed into something tangible.
+              </p>
+
+              <div className="
+                mt-6 flex items-center gap-3
+                text-[#C17A61] text-xs
+                tracking-[0.2em] uppercase
+              ">
+                <Sparkles size={15} />
+                Research · Engineering · Innovation
+              </div>
+            </div>
+          </div>
         </motion.div>
+
+        {/* PROJECT COUNT */}
+        <div className="
+          flex justify-between items-center
+          py-5 mb-8
+          border-y border-[#503126]
+        ">
+          <span className="
+            text-[#A18F79] text-xs
+            uppercase tracking-[0.2em]
+          ">
+            Portfolio / Project Archive
+          </span>
+
+          <span className="
+            font-mono text-sm text-[#B41413]
+          ">
+            {String(filteredProjects.length).padStart(2, "0")} PROJECTS
+          </span>
+        </div>
 
         {/* FILTERS */}
         <motion.div
-          initial={{
-            opacity: 0,
-            y: 20,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{
-            delay: 0.1,
-            duration: 0.7,
-          }}
           className="
-            flex
-            flex-wrap
-            justify-center
-            gap-4
-            mb-20
+            flex flex-wrap gap-3
+            mb-14 md:mb-20
           "
         >
-          {categories.map((cat, idx) => (
-            <motion.button
-              key={idx}
-              onClick={() => setFilter(cat)}
-              whileHover={{
-                scale: 1.05,
-                y: -2,
-              }}
-              whileTap={{
-                scale: 0.95,
-              }}
-              className={`
-                relative
-                overflow-hidden
-                px-6 py-3
-                rounded-2xl
-                text-sm
-                font-medium
-                transition-all duration-300
-                border
-                backdrop-blur-xl
+          {categories.map((cat) => {
+            const isActive = filter === cat;
 
-                ${
-                  filter === cat
-                    ? `
-                      border-cyan-400/30
-                      bg-linear-to-r
-                      from-cyan-400
-                      to-blue-500
-                      text-white
-                      shadow-[0_0_25px_rgba(34,211,238,0.3)]
-                    `
-                    : `
-                      border-white/10
-                      bg-white/5
-                      text-gray-300
-                      hover:border-cyan-400/20
-                      hover:bg-white/8
-                    `
-                }
-              `}
-            >
-              <span className="relative z-10">
+            return (
+              <motion.button
+                key={cat}
+                onClick={() => setFilter(cat)}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                className={`
+                  relative px-5 py-3
+                  border text-xs sm:text-sm
+                  font-medium tracking-wide
+                  transition-all duration-300
+
+                  ${isActive
+                    ? "border-[#A20C0E] bg-[#A20C0E]/15 text-[#E5D9C7]"
+                    : "border-[#503126] bg-[#1C100C]/50 text-[#A18F79] hover:border-[#A20C0E] hover:text-[#E5D9C7]"
+                  }
+                `}
+              >
                 {cat === "all" ? "All Projects" : cat}
-              </span>
-            </motion.button>
-          ))}
+
+                {isActive && (
+                  <motion.div
+                    layoutId="project-filter"
+                    className="
+                      absolute bottom-0 left-0
+                      h-[2px] w-full bg-[#D21B17]
+                    "
+                  />
+                )}
+              </motion.button>
+            );
+          })}
         </motion.div>
 
         {/* PROJECT GRID */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            layout
-            initial={{
-              opacity: 0,
-              y: 20,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              y: 20,
-            }}
-            transition={{
-              duration: 0.5,
-            }}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35 }}
             className="
-              grid
-              grid-cols-1
-              md:grid-cols-2
-              gap-8
+              grid grid-cols-1 md:grid-cols-2
+              gap-x-8 gap-y-16
             "
           >
-            {filteredProjects.map((project, index) => (
-              <motion.div
-                key={index}
-                layout
-                initial={{
-                  opacity: 0,
-                  y: 40,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  y: 20,
-                }}
-                transition={{
-                  delay: index * 0.08,
-                  duration: 0.5,
-                }}
-                whileHover={{
-                  y: -8,
-                }}
-                className="
-                  group
-                  relative
-                  overflow-hidden
-                  rounded-4xl
-                  border border-white/10
-                  bg-white/5
-                  backdrop-blur-2xl
-                  transition-all duration-500
-                  hover:border-cyan-400/30
-                  hover:bg-white/6
-                  hover:shadow-[0_10px_40px_rgba(34,211,238,0.08)]
-                "
-              >
-                {/* Hover Glow */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-linear-to-br from-cyan-400/5 via-transparent to-blue-500/5" />
+            {filteredProjects.map((project, index) => {
+              const originalIndex = projects.indexOf(project);
 
-                {/* Image */}
-                <div className="relative overflow-hidden">
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="
-                      w-full
-                      h-65
-                      object-cover
-                      transition-transform duration-700
-                      group-hover:scale-105
-                    "
-                  />
+              return (
+                <motion.article
+                  key={project.title}
+                  layout
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  transition={{
+                    delay: index * 0.08,
+                    duration: 0.5,
+                  }}
+                  className="group relative"
+                >
 
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-linear-to-t from-[#050816] via-[#050816]/40 to-transparent" />
-
-                  {/* Category */}
-                  <div
-                    className="
-                      absolute
-                      top-5
-                      left-5
-                      flex
-                      items-center
-                      gap-2
-                      px-4 py-2
-                      rounded-full
-                      border border-white/10
-                      bg-black/40
-                      backdrop-blur-xl
-                      text-cyan-300
-                      text-sm
-                    "
-                  >
-                    {project.icon}
-                    {project.category}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="relative z-10 p-8">
-                  {/* Title */}
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <h3
-                      className="
-                        text-2xl
-                        font-bold
-                        text-white
-                        leading-tight
-                      "
-                    >
-                      {project.title}
-                    </h3>
-
-                    <motion.a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{
-                        scale: 1.1,
-                      }}
-                      whileTap={{
-                        scale: 0.95,
-                      }}
-                      className="
-                        flex
-                        items-center
-                        justify-center
-                        min-w-12
-                        h-12
-                        rounded-2xl
-                        border border-white/10
-                        bg-white/5
-                        text-gray-300
-                        transition-all duration-300
-                        hover:border-cyan-400/30
-                        hover:text-cyan-300
-                      "
-                    >
-                      <ArrowUpRight size={18} />
-                    </motion.a>
-                  </div>
-
-                  {/* Description */}
-                  <p
-                    className="
-                      text-gray-400
-                      leading-relaxed
-                      mb-7
-                    "
-                  >
-                    {project.description}
-                  </p>
-
-                  {/* CTA */}
-                  <motion.a
+                  {/* PROJECT IMAGE */}
+                  <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{
-                      x: 4,
-                    }}
+                    aria-label={`View ${project.title} on GitHub`}
                     className="
-                      inline-flex
-                      items-center
-                      gap-2
-                      text-cyan-300
-                      hover:text-cyan-200
-                      transition-colors
+                      block relative overflow-hidden
+                      aspect-[16/10]
+                      bg-[#1C100C]
+                      border border-[#503126]
+                      group-hover:border-[#A20C0E]
+                      transition-colors duration-500
                     "
                   >
-                    <span className="font-medium">View Project</span>
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      className="
+                        w-full h-full object-cover
+                        transition-transform duration-700
+                        group-hover:scale-[1.05]
+                      "
+                    />
 
-                    <ArrowUpRight size={16} />
-                  </motion.a>
-                </div>
-              </motion.div>
-            ))}
+                    {/* CINEMATIC OVERLAY */}
+                    <div className="
+                      absolute inset-0
+                      bg-gradient-to-t
+                      from-[#110907]/90
+                      via-[#110907]/10
+                      to-[#110907]/10
+                    " />
+
+                    {/* TOP META */}
+                    <div className="
+                      absolute top-5 left-5 right-5
+                      flex justify-between items-center
+                    ">
+                      <span className="
+                        font-mono text-xs
+                        tracking-widest text-[#E5D9C7]
+                        bg-[#110907]/80
+                        border border-[#79503B]/60
+                        backdrop-blur-md
+                        px-4 py-2
+                      ">
+                        PROJECT / {String(originalIndex + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="
+                        flex items-center gap-2
+                        bg-[#110907]/80
+                        backdrop-blur-md
+                        border border-[#79503B]/60
+                        px-3 py-2
+                        text-[#D7A48A] text-xs
+                      ">
+                        {project.icon}
+                        {project.category}
+                      </span>
+                    </div>
+
+                    {/* IMAGE FOOTER */}
+                    <div className="
+                      absolute bottom-5 left-5 right-5
+                      flex justify-between items-end
+                    ">
+                      <span className="
+                        text-[#E5D9C7]
+                        font-semibold text-lg md:text-xl
+                      ">
+                        {project.title}
+                      </span>
+
+                      <div className="
+                        w-11 h-11 shrink-0
+                        flex items-center justify-center
+                        bg-[#A20C0E]
+                        text-[#FFF0E4]
+                        transition-colors duration-300
+                        group-hover:bg-[#D21B17]
+                      ">
+                        <ArrowUpRight size={20} />
+                      </div>
+                    </div>
+                  </a>
+
+                  {/* PROJECT DETAILS */}
+                  <div className="
+                    pt-7 pb-8
+                    border-b border-[#503126]
+                    group-hover:border-[#A20C0E]
+                    transition-colors duration-500
+                  ">
+                    <div className="
+                      flex items-center justify-between
+                      mb-5
+                    ">
+                      <span className="
+                        text-[#B41413]
+                        font-mono text-xs
+                        tracking-[0.2em]
+                      ">
+                        0{originalIndex + 1} / 04
+                      </span>
+
+                      <span className="
+                        text-[#78675A]
+                        font-mono text-[10px]
+                        tracking-widest uppercase
+                      ">
+                        {project.category}
+                      </span>
+                    </div>
+
+                    <h3 className="
+                      text-xl md:text-2xl
+                      font-bold text-[#E5D9C7]
+                      mb-4 tracking-tight
+                      group-hover:text-[#D8B9A3]
+                      transition-colors duration-300
+                    ">
+                      {project.title}
+                    </h3>
+
+                    <p className="
+                      text-[#A18F79]
+                      text-sm md:text-base
+                      leading-[1.9] mb-7
+                    ">
+                      {project.description}
+                    </p>
+
+                    <div className="
+                      flex items-center justify-between
+                    ">
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="
+                          inline-flex items-center gap-3
+                          text-[#C17A61]
+                          text-sm font-semibold
+                          hover:text-[#E5D9C7]
+                          transition-colors duration-300
+                        "
+                      >
+                        <FaGithub size={17} />
+                        Explore Repository
+                        <ArrowUpRight size={15} />
+                      </a>
+
+                      <span className="
+                        text-[#78675A]
+                        text-xs font-mono
+                      ">
+                        SOURCE CODE
+                      </span>
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
           </motion.div>
         </AnimatePresence>
 
         {/* EMPTY STATE */}
         {filteredProjects.length === 0 && (
           <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             className="
-              text-center
-              py-24
+              text-center py-24
+              border border-[#503126]
             "
           >
-            <p className="text-gray-400 text-lg">
+            <p className="text-[#A18F79]">
               No projects found in this category.
             </p>
           </motion.div>
         )}
+
+        {/* BOTTOM FOOTER */}
+        <div className="
+          mt-28 pt-6
+          border-t border-[#503126]
+          flex justify-between items-center
+        ">
+          <span className="
+            font-mono text-[10px]
+            tracking-[0.2em] text-[#78675A]
+            uppercase
+          ">
+            Muhammad Raahim Rizwan
+          </span>
+
+          <span className="
+            font-mono text-[10px]
+            tracking-[0.2em] text-[#B41413]
+            uppercase
+          ">
+            End of Chapter 04
+          </span>
+        </div>
+
       </div>
     </section>
   );
