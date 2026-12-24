@@ -1,3 +1,4 @@
+
 import CertificationCard from "./CertificationCard";
 import { motion } from "framer-motion";
 import { Sparkles, Award } from "lucide-react";
@@ -65,12 +66,33 @@ const Certifications = () => {
   return (
     <section
       id="certifications"
-      className="relative overflow-hidden bg-[#110907] px-6 py-28 md:px-12 md:py-36"
+      className="
+        relative isolate overflow-hidden
+        bg-[#110907]
+        px-4 py-16
+        sm:px-6 sm:py-20
+        lg:px-10 lg:py-24
+        xl:px-14
+        font-poppins
+      "
     >
-      {/* Background accents */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-[-180px] top-20 h-[400px] w-[400px] rounded-full bg-[#A20C0E]/[0.07] blur-[130px]" />
-        <div className="absolute bottom-0 right-[-150px] h-[350px] w-[350px] rounded-full bg-[#A20C0E]/[0.05] blur-[120px]" />
+      {/* BACKGROUND ACCENTS */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="
+          absolute -left-40 top-16
+          h-[320px] w-[320px]
+          rounded-full bg-[#A20C0E]/[0.08]
+          blur-[110px]
+          sm:h-[420px] sm:w-[420px]
+        " />
+
+        <div className="
+          absolute -bottom-20 -right-40
+          h-[300px] w-[300px]
+          rounded-full bg-[#B85A27]/[0.07]
+          blur-[110px]
+          sm:h-[400px] sm:w-[400px]
+        " />
 
         <div
           className="absolute inset-0 opacity-[0.025]"
@@ -80,88 +102,168 @@ const Certifications = () => {
             backgroundSize: "65px 65px",
           }}
         />
+
+        <div className="
+          absolute left-0 top-0 h-px w-full
+          bg-gradient-to-r
+          from-transparent via-[#7B261C]/50 to-transparent
+        " />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
 
-        {/* Section heading */}
+        {/* SECTION HEADER */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 flex flex-col items-center text-center md:mb-20"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65 }}
+          className="
+            mb-10 flex flex-col items-center
+            text-center sm:mb-14 lg:mb-16
+          "
         >
-          <div className="mb-7 inline-flex items-center gap-2 border border-[#503126] bg-[#1C100C] px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#C9A88B]">
-            <Sparkles size={14} className="text-[#B41413]" />
-            Learning & Development
+          {/* Chapter label */}
+          <div className="
+            mb-5 flex items-center gap-2
+            border border-[#503126]
+            bg-[#1C100C]/80
+            px-3 py-2
+            sm:mb-6 sm:px-4
+          ">
+            <Sparkles size={13} className="text-[#E45B32]" />
+
+            <span className="
+              text-[9px] font-semibold
+              uppercase tracking-[0.17em]
+              text-[#C9A88B] sm:text-[10px]
+              sm:tracking-[0.2em]
+            ">
+              Learning & Development
+            </span>
           </div>
 
-          <h2 className="font-poppins text-5xl font-extrabold leading-[1.05] tracking-tight text-[#E5D9C7] md:text-7xl">
+          {/* Heading */}
+          <h2 className="
+            font-poppins
+            text-3xl font-black
+            leading-[1.08] tracking-[-0.05em]
+            text-[#E5D9C7]
+            sm:text-4xl
+            md:text-5xl
+            lg:text-6xl
+          ">
             Credentials
             <br />
-            <span className="text-[#A20C0E]">That Build Me.</span>
+            <span className="
+              text-transparent bg-clip-text
+              bg-gradient-to-r
+              from-[#E45B32] via-[#B41413] to-[#E5A34B]
+            ">
+              That Build Me.
+            </span>
           </h2>
 
-          <p className="mt-7 max-w-xl font-poppins text-sm leading-7 text-[#A18F79] md:text-base">
+          {/* Description */}
+          <p className="
+            mt-5 max-w-xl
+            font-poppins text-xs
+            leading-6 text-[#A18F79]
+            sm:mt-6 sm:text-sm sm:leading-7
+          ">
             A collection of certifications reflecting my continued
             exploration of artificial intelligence, data science,
             software engineering, and cybersecurity.
           </p>
 
-          <div className="mt-9 flex items-center gap-3">
-            <div className="h-px w-12 bg-[#503126]" />
-            <Award size={19} className="text-[#B41413]" />
-            <div className="h-px w-12 bg-[#503126]" />
+          {/* Decorative divider */}
+          <div className="
+            mt-6 flex items-center gap-3
+            sm:mt-8
+          ">
+            <div className="h-px w-8 bg-[#503126] sm:w-12" />
+            <Award size={17} className="text-[#E45B32]" />
+            <div className="h-px w-8 bg-[#503126] sm:w-12" />
           </div>
         </motion.div>
 
-        {/* Certification count */}
+        {/* CERTIFICATION COUNT */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-8 flex items-center justify-between border-b border-[#503126]/70 pb-4"
+          className="
+            mb-5 flex flex-wrap
+            items-center justify-between
+            gap-3 border-b border-[#503126]/70
+            pb-3 sm:mb-7 sm:pb-4
+          "
         >
-          <span className="font-poppins text-xs font-semibold uppercase tracking-[0.2em] text-[#A18F79]">
-            Selected Certifications
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="h-1.5 w-1.5 bg-[#C21817]" />
 
-          <span className="font-poppins text-sm font-semibold tabular-nums text-[#B41413]">
-            0{certifications.length} / 06
+            <span className="
+              font-poppins text-[9px]
+              font-semibold uppercase
+              tracking-[0.17em] text-[#A18F79]
+              sm:text-[10px] sm:tracking-[0.2em]
+            ">
+              Selected Certifications
+            </span>
+          </div>
+
+          <span className="
+            font-poppins text-xs
+            font-semibold tabular-nums
+            tracking-wider text-[#E45B32]
+            sm:text-sm
+          ">
+            {String(certifications.length).padStart(2, "0")} / 06
           </span>
         </motion.div>
 
-        {/* Certification grid */}
-        <div className="grid gap-7 md:grid-cols-2 xl:grid-cols-3">
+        {/* CERTIFICATION GRID */}
+        <div className="
+          grid grid-cols-1
+          gap-4
+          sm:grid-cols-2 sm:gap-5
+          lg:grid-cols-3 lg:gap-6
+        ">
           {certifications.map((certificate, index) => (
-            <motion.div
+            <CertificationCard
               key={certificate.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{
-                duration: 0.55,
-                delay: (index % 3) * 0.1,
-              }}
-            >
-              <CertificationCard
-                {...certificate}
-                index={index}
-              />
-            </motion.div>
+              {...certificate}
+              index={index}
+            />
           ))}
         </div>
 
-        {/* Footer detail */}
-        <div className="mt-16 flex items-center justify-center gap-3">
-          <div className="h-px w-10 bg-[#503126]" />
-          <span className="font-poppins text-[10px] font-medium uppercase tracking-[0.25em] text-[#705B49]">
+        {/* FOOTER */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="
+            mt-10 flex flex-wrap
+            items-center justify-center
+            gap-3 sm:mt-14
+          "
+        >
+          <div className="h-px w-7 bg-[#503126] sm:w-10" />
+
+          <span className="
+            font-poppins text-[8px]
+            font-medium uppercase
+            tracking-[0.19em] text-[#705B49]
+            sm:text-[9px] sm:tracking-[0.25em]
+          ">
             Always Learning · Always Building
           </span>
-          <div className="h-px w-10 bg-[#503126]" />
-        </div>
+
+          <div className="h-px w-7 bg-[#503126] sm:w-10" />
+        </motion.div>
       </div>
     </section>
   );

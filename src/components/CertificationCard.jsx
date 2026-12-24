@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Award, ExternalLink } from "lucide-react";
 
@@ -8,183 +9,220 @@ const CertificationCard = ({
   image,
   description,
   certificateLink,
-  index,
+  index = 0,
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 35 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: 0.6,
-        delay: index * 0.1,
+        duration: 0.55,
+        delay: Math.min(index * 0.08, 0.4),
         ease: "easeOut",
       }}
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -5 }}
       className="
-        group
-        relative
-        overflow-hidden
-        border
-        border-[#503126]
+        group relative flex h-full min-w-0
+        flex-col overflow-hidden
+        border border-[#503126]
         bg-[#1C100C]
-        transition-all
-        duration-500
+        font-poppins
+        transition-all duration-500
         hover:border-[#A20C0E]/70
         hover:shadow-[0_18px_45px_rgba(162,12,14,0.14)]
-        font-poppins
       "
     >
-      {/* Subtle Crimson Accent */}
+      {/* TOP ACCENT */}
       <div
         className="
-          absolute
-          top-0
-          left-0
-          h-[2px]
-          w-0
-          bg-[#A20C0E]
-          transition-all
-          duration-500
+          absolute left-0 top-0 z-20
+          h-[2px] w-0
+          bg-gradient-to-r
+          from-[#A20C0E] via-[#E45B32] to-[#E5A34B]
+          transition-all duration-500
           group-hover:w-full
-          z-20
         "
       />
 
-      {/* Certificate Image */}
-      <div className="relative h-56 overflow-hidden bg-[#110907]">
-        <img
-          src={image}
-          alt={`${title} certificate`}
-          loading="lazy"
-          className="
-            h-full
-            w-full
-            object-cover
-            transition-transform
-            duration-700
-            group-hover:scale-[1.04]
-          "
-        />
+      {/* CERTIFICATE IMAGE */}
+      <div className="
+        relative aspect-[16/9] w-full
+        overflow-hidden bg-[#110907]
+      ">
+        {image ? (
+          <img
+            src={image}
+            alt={`${title} certificate`}
+            loading="lazy"
+            className="
+              h-full w-full object-cover
+              transition-transform duration-700
+              group-hover:scale-[1.04]
+            "
+          />
+        ) : (
+          <div className="
+            flex h-full w-full items-center
+            justify-center
+            bg-gradient-to-br
+            from-[#28130F] via-[#1C100C] to-[#110907]
+          ">
+            <Award
+              size={38}
+              strokeWidth={1}
+              className="text-[#A20C0E]/70"
+            />
+          </div>
+        )}
 
+        {/* IMAGE OVERLAY */}
         <div className="
-          absolute
-          inset-0
+          absolute inset-0
           bg-gradient-to-t
-          from-[#110907]
-          via-[#110907]/10
+          from-[#110907]/95
+          via-[#110907]/15
           to-transparent
         " />
 
-        {/* Image Label */}
+        {/* IMAGE LABEL */}
         <div className="
-          absolute
-          bottom-4
-          left-5
-          flex
-          items-center
-          gap-2
-          text-xs
-          font-semibold
-          uppercase
-          tracking-[0.2em]
-          text-[#E5D9C7]
+          absolute bottom-3 left-3
+          flex items-center gap-2
+          sm:bottom-4 sm:left-4
         ">
-          <Award size={14} className="text-[#D21B17]" />
-          Certificate
+          <Award size={14} className="text-[#E45B32]" />
+
+          <span className="
+            text-[9px] font-semibold
+            uppercase tracking-[0.17em]
+            text-[#E5D9C7]
+            sm:text-[10px]
+          ">
+            Certificate
+          </span>
+        </div>
+
+        {/* DECORATIVE CORNER */}
+        <div className="
+          absolute right-3 top-3
+          border border-white/10
+          bg-[#110907]/50 px-2 py-1
+          text-[8px] uppercase
+          tracking-[0.15em] text-[#D4BDA9]
+          backdrop-blur-sm
+        ">
+          Verified Achievement
         </div>
       </div>
 
-      {/* Card Content */}
-      <div className="relative p-6 sm:p-7">
+      {/* CARD CONTENT */}
+      <div className="
+        relative flex flex-1 flex-col
+        p-4 sm:p-5 lg:p-6
+      ">
 
-        {/* Issuer and Date */}
-        <div className="mb-5 flex items-center justify-between gap-3">
+        {/* ISSUER AND DATE */}
+        <div className="
+          mb-4 flex flex-wrap
+          items-center justify-between gap-2
+        ">
           <div className="
-            inline-flex
-            max-w-[75%]
-            items-center
-            gap-2
-            border
-            border-[#A20C0E]/30
+            inline-flex min-w-0 max-w-full
+            items-center gap-2
+            border border-[#A20C0E]/30
             bg-[#A20C0E]/10
-            px-3
-            py-2
-            text-xs
-            font-medium
-            tracking-wide
-            text-[#D9A69A]
+            px-2.5 py-1.5
+            text-[10px] font-medium
+            tracking-wide text-[#D9A69A]
+            sm:text-[11px]
           ">
-            <Award size={14} className="shrink-0 text-[#D21B17]" />
-            <span className="truncate">{issuer}</span>
+            <Award
+              size={13}
+              className="shrink-0 text-[#E45B32]"
+            />
+
+            <span className="min-w-0 truncate">
+              {issuer}
+            </span>
           </div>
 
           <span className="
-            shrink-0
-            text-xs
-            font-medium
-            tracking-wider
-            text-[#A18F79]
+            text-[10px] font-medium
+            tracking-wider text-[#A18F79]
+            sm:text-[11px]
           ">
             {date}
           </span>
         </div>
 
-        {/* Title */}
+        {/* TITLE */}
         <h3 className="
-          mb-4
-          text-xl
-          font-bold
-          leading-snug
+          mb-3 break-words
+          text-base font-bold
+          leading-snug tracking-tight
           text-[#E5D9C7]
-          transition-colors
-          duration-300
+          transition-colors duration-300
           group-hover:text-white
-          sm:text-2xl
+          sm:text-lg lg:text-xl
         ">
           {title}
         </h3>
 
-        {/* Description */}
+        {/* DESCRIPTION */}
         <p className="
-          mb-7
-          text-sm
-          leading-7
-          text-[#A18F79]
+          mb-6 text-xs
+          leading-6 text-[#A18F79]
+          sm:text-sm sm:leading-7
         ">
           {description}
         </p>
 
-        {/* Certificate Link */}
-        <motion.a
-          href={certificateLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ x: 4 }}
-          className="
-            inline-flex
-            items-center
-            gap-2
-            border-b
-            border-[#A20C0E]/50
-            pb-1
-            text-sm
-            font-semibold
-            tracking-wide
-            text-[#D21B17]
-            transition-colors
-            duration-300
-            hover:border-[#D21B17]
-            hover:text-[#E5D9C7]
-          "
-        >
-          View Certificate
-          <ExternalLink
-            size={15}
-            className="transition-transform duration-300 group-hover:translate-x-1"
-          />
-        </motion.a>
+        {/* CERTIFICATE LINK */}
+        <div className="
+          mt-auto border-t border-[#503126]/80
+          pt-4
+        ">
+          <motion.a
+            href={certificateLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ x: 3 }}
+            className="
+              inline-flex items-center gap-2
+              border-b border-[#A20C0E]/50
+              pb-1
+              text-[11px] font-semibold
+              tracking-wide text-[#E45B32]
+              transition-colors duration-300
+              hover:border-[#E45B32]
+              hover:text-[#E5D9C7]
+              sm:text-xs
+            "
+          >
+            View Certificate
+
+            <ExternalLink
+              size={13}
+              className="
+                transition-transform duration-300
+                group-hover:translate-x-0.5
+                group-hover:-translate-y-0.5
+              "
+            />
+          </motion.a>
+        </div>
       </div>
+
+      {/* BOTTOM HOVER ACCENT */}
+      <div className="
+        absolute bottom-0 left-0
+        h-[2px] w-0
+        bg-gradient-to-r
+        from-[#A20C0E] to-[#E5A34B]
+        transition-all duration-500
+        group-hover:w-full
+      " />
     </motion.div>
   );
 };
