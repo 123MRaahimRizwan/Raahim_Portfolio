@@ -32,8 +32,8 @@ A modern, responsive portfolio website built with React and Vite. Showcase your 
 
 1. Clone the repository:
 ```bash
-git clone <your-repo-url>
-cd "Portfolio website"
+git clone https://github.com/123MRaahimRizwan/Raahim_Portfolio.git
+cd Raahim_Portfolio
 ```
 
 2. Install dependencies:
