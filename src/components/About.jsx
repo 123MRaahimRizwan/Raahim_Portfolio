@@ -12,8 +12,8 @@ import {
 const About = () => {
   const downloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/Muhammad_Raahim_Rizwan_Resume.pdf";
-    link.download = "Muhammad_Raahim_Rizwan_Resume.pdf";
+    link.href = "/Stanford_Raahim_Resume.pdf";
+    link.download = "Stanford_Raahim_Resume.pdf";
     link.click();
   };
 
@@ -268,7 +268,7 @@ const About = () => {
                 whileHover={{ scale: 1.025, y: -2 }}
                 whileTap={{ scale: 0.97 }}
                 className="
-                  group mt-7 inline-flex
+                  cursor-pointer group mt-7 inline-flex
                   w-full items-center justify-center
                   gap-3 overflow-hidden
                   bg-[#A80F10] px-5 py-3.5
