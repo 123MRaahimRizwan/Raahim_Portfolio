@@ -14,6 +14,7 @@ import ScrollProgressBar from "./components/ScrollProgressBar";
 import AudioToggle from "./components/AudioToggle";
 import BackToTopButton from "./components/BackToTopButton";
 import CursorGlow from "./components/CursorGlow";
+import ScholarX from "./components/ScholarX";
 
 function App() {
   const [hasEntered, setHasEntered] = useState(false);
@@ -38,6 +39,7 @@ function App() {
           <About />
           <Experience />
           <Projects />
+          <ScholarX />
           <Certifications />
           <Contact />
           <Footer />
