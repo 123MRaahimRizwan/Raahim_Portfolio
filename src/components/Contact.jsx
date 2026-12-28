@@ -24,43 +24,48 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    setIsSubmitting(true);
-    setSubmitStatus(null);
+  setIsSubmitting(true);
+  setSubmitStatus(null);
 
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAIL_JS_SERVICE_ID,
-        import.meta.env.VITE_EMAIL_JS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setSubmitStatus("success");
-          formRef.current.reset();
+  try {
+    await emailjs.sendForm(
+      import.meta.env.VITE_EMAIL_JS_SERVICE_ID,
+      import.meta.env.VITE_EMAIL_JS_TEMPLATE_ID,
+      formRef.current,
+      import.meta.env.VITE_EMAIL_JS_PUBLIC_KEY
+    );
 
-          setFormData({
-            name: "",
-            email: "",
-            message: "",
-          });
+    setSubmitStatus("success");
 
-          setIsSubmitting(false);
+    formRef.current.reset();
 
-          setTimeout(() => {
-            setSubmitStatus(null);
-          }, 5000);
-        },
-        (error) => {
-          console.error(error);
-          setSubmitStatus("error");
-          setIsSubmitting(false);
-        }
-      );
-  };
+    setFormData({
+      name: "",
+      email: "",
+      message: "",
+    });
+
+    setTimeout(() => {
+      setSubmitStatus(null);
+    }, 5000);
+
+  } catch (error) {
+    console.error("EmailJS submission failed:", {
+      status: error.status,
+      message: error.text,
+    });
+
+    setSubmitStatus("error");
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   const contactInfo = [
     {
