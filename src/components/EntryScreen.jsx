@@ -22,8 +22,8 @@ const EntryScreen = ({ onEnter }) => {
   const { startMusic } = useAudio();
 
   // Replace with your actual YouTube video ID.
-  const trailerUrl =
-    "https://www.youtube.com/embed/ICA0FzFn1eE?si=U8KuOAfTKg8WGlV8";
+  // const trailerUrl = "https://www.youtube.com/embed/ICA0FzFn1eE?si=U8KuOAfTKg8WGlV8";
+  const trailerUrl = "https://www.youtube.com/embed/qKGCxBLO3FU?si=R5DWX9WGOhQbd4ap";
 
   const handleEntry = (visitorType) => {
     if (isSubmitting) return;
@@ -185,7 +185,7 @@ const EntryScreen = ({ onEnter }) => {
                     text-[11px] font-bold tracking-[0.17em]
                     text-[#E5D9C7]
                   ">
-                    RAAHIM RIZWAN
+                    M.RAAHIM RIZWAN
                   </p>
                   <p className="
                     text-[9px] uppercase tracking-[0.16em]

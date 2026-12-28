@@ -8,13 +8,48 @@ import {
   Sparkles,
   BrainCircuit,
   Layers3,
-  ArrowUpRight,
+  Microscope,
+  Workflow,
+  ChartNoAxesCombined,
+  Network,
 } from "lucide-react";
 
 const Experience = () => {
   const experiences = [
     {
-      icon: <BrainCircuit className="w-5 h-5" />,
+      icon: <Microscope className="w-5 h-5" />,
+      title: "Research Assistant (AI/Data Science)",
+      company: "NED University (Department of CSIT)",
+      period: "Aug 2026 — Present",
+      description:
+        "Contributing to an interdisciplinary research project investigating the impact of environmental pollution on cognitive and neurological outcomes in urban Pakistan.",
+      skills: [
+        "Research Skills",
+        "Qualitative & Quantitative Analysis",
+        "Environmental Data Analysis",
+        "GIS Mapping",
+        "Statistical Modeling",
+        "Data Science",
+      ],
+    },
+    {
+      icon: <Workflow className="w-5 h-5" />,
+      title: "Generative AI Intern",
+      company: "Neurofive Solutions",
+      period: "Jul 2026 — Aug 2026",
+      description:
+        "Built AI automation workflows using n8n, integrating Gemini, APIs, Gmail, and Google Sheets to automate practical business processes.",
+      skills: [
+        "N8N",
+        "Prompt Engineering",
+        "Context Engineering",
+        "CoT Prompting",
+        "LLMs",
+        "Data Science",
+      ],
+    },
+    {
+      icon: <ChartNoAxesCombined className="w-5 h-5" />,
       title: "Data Science Intern",
       company: "10Pearls Pakistan",
       period: "Dec 2025 — Mar 2026",
@@ -30,7 +65,7 @@ const Experience = () => {
       ],
     },
     {
-      icon: <BrainCircuit className="w-5 h-5" />,
+      icon: <Network className="w-5 h-5" />,
       title: "AI Engineering Intern",
       company: "NED University (Department of CSIT)",
       period: "Jul 2025 — Aug 2025",

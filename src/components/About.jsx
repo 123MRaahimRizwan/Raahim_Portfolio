@@ -243,13 +243,12 @@ const About = () => {
                   <span className="font-semibold text-[#D21B17]">
                     NED University of Engineering & Technology
                   </span>
-                  , specializing in AI Engineering and intelligent
-                  software systems.
+                  , specializing in Data Science.
                 </p>
 
                 <p>
                   My work focuses on bridging the gap between artificial
-                  intelligence and modern digital experiences — building
+                  intelligence and modern digital experiences, building
                   scalable applications, AI-powered tools, and visually
                   immersive interfaces that solve real-world problems.
                 </p>
