@@ -21,8 +21,8 @@ const Home = () => {
 
   const downloadResume = () => {
     const link = document.createElement("a");
-    link.href = "/Muhammad_Raahim_Rizwan_Resume.pdf";
-    link.download = "Muhammad_Raahim_Rizwan_Resume.pdf";
+    link.href = "/Stanford_Raahim_Resume.pdf";
+    link.download = "Stanford_Raahim_Resume.pdf";
     link.click();
   };
 
@@ -220,7 +220,7 @@ const Home = () => {
                   <div className="absolute inset-4 rounded-full overflow-hidden border border-[#80503C]">
                     <img
                       src="/images/king_raahim_portfolio.png"
-                      alt="Raahim Rizwan"
+                      alt="Muhammad Raahim Rizwan"
                       className="w-full h-full object-cover scale-100"
                     />
                   </div>
@@ -233,7 +233,7 @@ const Home = () => {
                   </h3>
 
                   <p className="text-sm text-[#C17A61] mt-2 font-medium tracking-wide">
-                    AI Engineer · Full Stack Developer
+                    AI Engineer · Data Scientist · Full Stack Developer
                   </p>
                 </div>
 
